@@ -4,55 +4,53 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>JAAN 3D-Modell</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Italiana&family=Jost:wght@300;400&display=swap" rel="stylesheet">
 <style>
-  :root { --bg:#EDE7DF; --ink:#2B2B2B; --muted:#6B6358; --panel:rgba(251,249,246,.94); --line:#DDD4C9; }
-  html, body { margin:0; height:100%; background:var(--bg); color:var(--ink);
-    font-family:Jost, -apple-system, "Helvetica Neue", Arial, sans-serif; overflow:hidden; }
+  :root { --bg:#FAF6F1; --ink:#2B2326; --muted:#6B5A60; --panel:rgba(255,255,255,.94); --line:#E9DADD; --rose:#DDA9B4; --blush:#F1DADD; --muted-rose:#B98594; --deep:#7A4A5C;
+    --serif:Georgia,"Times New Roman",serif; --sans:-apple-system,"Helvetica Neue",Arial,sans-serif; --btn:#fff; }
+  @media (prefers-color-scheme:dark) { :root { --bg:#1E181A; --ink:#F5ECEE; --muted:#C5B3B8; --panel:rgba(38,30,33,.95); --line:#4A3B40; --blush:#3A2B30; --deep:#E8BCC8; --btn:#2E2427; } }
+  html, body { margin:0; height:100%; background:var(--bg); color:var(--ink); font-family:var(--sans); overflow:hidden; }
   #c { position:fixed; inset:0; width:100%; height:100%; display:block; touch-action:none; }
-  .panel { position:fixed; left:16px; bottom:16px; width:330px; max-width:calc(100% - 32px); max-height:calc(100% - 32px);
+  .panel { position:fixed; left:16px; bottom:16px; width:330px; max-width:calc(100% - 32px); max-height:calc(100% - 96px);
     overflow:auto; box-sizing:border-box; background:var(--panel); border-radius:16px; padding:16px 18px;
-    box-shadow:0 8px 30px rgba(0,0,0,.12); }
+    box-shadow:0 8px 30px rgba(43,35,38,.14); border:1px solid var(--line); }
   .head { display:flex; align-items:baseline; justify-content:space-between; cursor:pointer; }
-  h1 { font-family:"Cormorant Garamond", Georgia, serif; font-weight:500; letter-spacing:.4em; font-size:24px; margin:0; }
+  h1 { font-family:var(--serif); font-weight:400; letter-spacing:.4em; font-size:24px; margin:0; }
   .toggle { font-size:12px; color:var(--muted); }
   .panel.min .body { display:none; }
-  .sub { color:var(--muted); font-size:13px; margin:2px 0 10px; }
+  .sub { color:var(--muted); font-size:13px; margin:2px 0 8px; line-height:1.4; }
   .row { display:flex; align-items:center; gap:7px; margin:8px 0; flex-wrap:wrap; }
-  .lbl { width:70px; font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.08em; }
-  button, select { font:inherit; font-size:13px; border:1px solid var(--line); background:#fff; color:var(--ink);
-    border-radius:999px; padding:5px 12px; cursor:pointer; }
+  .lbl { width:76px; font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.08em; }
+  button, select { font:inherit; font-size:13px; border:1px solid var(--line); background:var(--btn); color:var(--ink);
+    border-radius:999px; padding:6px 12px; cursor:pointer; min-height:32px; }
   select { flex:1; min-width:0; padding:5px 10px; }
-  button.on { background:var(--ink); color:#fff; border-color:var(--ink); }
-  .sw { width:24px; height:24px; padding:0; border-radius:50%; border:2px solid #fff; box-shadow:0 0 0 1px var(--line); }
-  .sw.on { box-shadow:0 0 0 2px var(--ink); }
-  .dims { font-size:13px; margin-top:10px; }
-  .hint { font-size:12px; color:var(--muted); margin-top:5px; line-height:1.4; }
+  button:hover { border-color:var(--muted-rose); }
+  button:focus-visible, select:focus-visible, input:focus-visible { outline:2px solid var(--deep); outline-offset:2px; }
+  button.on { background:var(--ink); color:var(--bg); border-color:var(--ink); }
+  .sw { width:26px; height:26px; min-height:0; padding:0; border-radius:50%; border:2px solid #fff; box-shadow:0 0 0 1px var(--line); }
+  .sw.on { box-shadow:0 0 0 2px var(--deep); background-clip:padding-box; }
+  .dims { font-size:12.5px; margin-top:10px; color:var(--muted); line-height:1.45; }
+  .hint { font-size:12px; color:var(--muted); margin-top:5px; line-height:1.45; }
   details { border-top:1px solid var(--line); padding-top:6px; margin-top:6px; }
-  summary { cursor:pointer; font-size:12px; text-transform:uppercase; letter-spacing:.1em; color:var(--ink); padding:4px 0; }
-  input[type=range] { flex:1; min-width:0; accent-color:#2B2B2B; }
+  summary { cursor:pointer; font-size:12px; text-transform:uppercase; letter-spacing:.1em; color:var(--deep); padding:4px 0; }
+  input[type=range] { flex:1; min-width:0; accent-color:var(--muted-rose); }
   .val { font-size:12px; color:var(--muted); width:44px; text-align:right; }
   #dots { position:fixed; inset:0; pointer-events:none; }
-  .dot { position:absolute; left:0; top:0; width:22px; height:22px; padding:0; border-radius:50%; pointer-events:auto;
-    background:rgba(255,255,255,.92); border:2px solid #C98A80; color:#2B2B2B; font-size:15px; line-height:16px;
+  .dot { position:absolute; left:0; top:0; width:24px; height:24px; min-height:0; padding:0; border-radius:50%; pointer-events:auto;
+    background:rgba(255,255,255,.94); border:2px solid var(--muted-rose); color:#2B2326; font-size:15px; line-height:16px;
     box-shadow:0 2px 8px rgba(0,0,0,.18); }
-  .dot:hover { background:#2B2B2B; color:#fff; }
-  .info { position:fixed; right:16px; top:16px; width:320px; max-width:calc(100% - 32px); box-sizing:border-box; display:none;
-    background:var(--panel); border-radius:16px; padding:16px 18px; box-shadow:0 8px 30px rgba(0,0,0,.14); }
+  .dot:hover { background:var(--deep); color:#fff; }
+  .info { position:fixed; right:16px; top:76px; width:320px; max-width:calc(100% - 32px); max-height:calc(100% - 92px); overflow:auto; box-sizing:border-box; display:none;
+    background:var(--panel); border-radius:16px; padding:16px 18px; box-shadow:0 8px 30px rgba(43,35,38,.16); border:1px solid var(--line); }
   .info.open { display:block; }
-  .info h3 { font-family:"Cormorant Garamond", Georgia, serif; font-weight:500; font-size:24px; margin:0 24px 8px 0; }
-  .info .k { font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin-top:8px; }
+  .info h3 { font-family:var(--serif); font-weight:400; font-size:23px; margin:0 34px 8px 0; }
+  .info .k { font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--deep); margin-top:8px; }
   .info p { margin:3px 0 0; font-size:14px; line-height:1.45; }
-  .info .x { position:absolute; right:10px; top:10px; width:28px; height:28px; padding:0; font-size:18px; }
+  .info .x { position:absolute; right:10px; top:10px; width:32px; height:32px; padding:0; font-size:18px; }
   .info .openhint { margin-top:10px; }
   .info .fine { margin-top:10px; font-size:11px; color:var(--muted); }
-  #logos, #tech { z-index:5; }
   #infoF { white-space:pre-line; }
   .info .nav { display:flex; gap:6px; margin-top:12px; }
   .info .nav button:nth-child(2) { flex:1; }
-  #pad [data-k=up] { grid-column:1; grid-row:1; font-size:11px; } #pad [data-k=down] { grid-column:3; grid-row:1; font-size:11px; }
   #cross { position:fixed; left:50%; top:50%; width:18px; height:18px; margin:-9px 0 0 -9px; display:none; pointer-events:none;
     background:linear-gradient(#fff,#fff) center/2px 100% no-repeat, linear-gradient(#fff,#fff) center/100% 2px no-repeat;
     filter:drop-shadow(0 0 1px rgba(0,0,0,.8)); }
@@ -64,441 +62,82 @@
   #pad [data-k=arrowdown] { grid-column:2; grid-row:2; } #pad [data-k=arrowright] { grid-column:3; grid-row:2; }
   @media (pointer:coarse) { body.walking #pad { display:grid; } }
   .foot { position:fixed; right:16px; bottom:12px; font-size:11px; color:var(--muted); background:var(--panel); padding:3px 8px; border-radius:6px; }
-
-  #logos { position:fixed; inset:0; background:#F6F2EC; overflow:auto; display:none; padding:28px 16px 40px; box-sizing:border-box; }
-  #logos.open { display:block; }
-  #logos header { max-width:1100px; margin:0 auto 18px; display:flex; justify-content:space-between; align-items:center; gap:12px; }
-  #logos h2 { font-family:"Cormorant Garamond", Georgia, serif; font-weight:500; font-size:28px; margin:0; }
-  .grid { max-width:1100px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fill, minmax(320px, 1fr)); gap:18px; }
-  .card { background:#fff; border-radius:14px; overflow:hidden; box-shadow:0 2px 10px rgba(0,0,0,.05); }
-  .card canvas { display:block; width:100%; height:auto; }
-  .card .light { background:#F2EDE6; }
-  .card .dark { background:#2F2E2D; }
-  .card .txt { padding:12px 14px 14px; }
-  .card b { font-size:15px; font-weight:400; }
-  .card p { margin:4px 0 10px; font-size:13px; color:var(--muted); line-height:1.4; }
-  #tech { position:fixed; inset:0; background:#F6F2EC; overflow:auto; display:none; padding:28px 16px 40px; box-sizing:border-box; }
-  #tech.open { display:block; }
-  #tech header { max-width:1000px; margin:0 auto 14px; display:flex; justify-content:space-between; align-items:center; gap:12px; }
-  #tech h2 { font-family:"Cormorant Garamond", Georgia, serif; font-weight:500; font-size:28px; margin:0; }
-  #tech h3 { font-weight:400; font-size:16px; margin:22px 0 6px; }
-  #tech .tabs { max-width:1000px; margin:0 auto 14px; display:flex; flex-wrap:wrap; gap:6px; }
-  #tech .tab { display:none; max-width:1000px; margin:0 auto; }
-  #tech .tab.on { display:block; }
-  #tech .lead { font-size:14px; line-height:1.5; margin:0 0 12px; }
-  #tech .note2 { font-size:12px; color:var(--muted); }
-  .diagram { width:100%; height:auto; background:#fff; border-radius:14px; }
-  .diagram text { font:400 14px Jost, sans-serif; fill:#2B2725; text-anchor:middle; }
-  .diagram text.s { font-size:11.5px; fill:#7A716A; }
-  .diagram text.b { font-size:17px; }
-  .diagram rect { stroke-width:1.2; }
-  .diagram .pw rect { fill:#F7E9E6; stroke:#C98A80; }
-  .diagram .main rect { fill:#F2EDE6; stroke:#8A817A; }
-  .diagram .out rect, .diagram .app rect { fill:#EEF3F6; stroke:#8EA6B5; }
-  .diagram .mech rect { fill:#F4F2EF; stroke:#B9AEA1; stroke-dasharray:4 3; }
-  .diagram .ln path { fill:none; stroke-width:2.2; }
-  .diagram .red path { stroke:#C2714F; } .diagram .blue path { stroke:#6F8FA3; } .diagram .grey path { stroke:#B9AEA1; }
-  .bom { width:100%; border-collapse:collapse; background:#fff; border-radius:14px; overflow:hidden; font-size:13px; margin:0 0 14px; }
-  .bom th, .bom td { padding:7px 10px; text-align:left; border-bottom:1px solid #EFEAE4; vertical-align:top; }
-  .bom th { font-weight:400; color:var(--muted); background:#FBF9F6; }
-  .bom td:nth-child(n+3) { white-space:nowrap; }
-  .bom .grp td { background:#F7F3EE; color:var(--muted); font-size:12px; letter-spacing:.06em; text-transform:uppercase; }
-  .bom .sum td { font-weight:500; background:#F2EDE6; }
-  .tw { overflow-x:auto; -webkit-overflow-scrolling:touch; margin:0 0 14px; border-radius:14px; }
-  .tw .bom { margin:0; min-width:520px; }
-  .bom.wrap td { white-space:normal; } .bom.wrap td:nth-child(2) { width:170px; }
-  body.jul .jaanOnly { display:none !important; } body:not(.jul) .julOnly { display:none !important; }
-  .amp { display:inline-block; width:11px; height:11px; border-radius:50%; vertical-align:-1px; }
-  .amp.g { background:#8FA58B; } .amp.y { background:#D9B45A; } .amp.r { background:#C2714F; }
-  .list { margin:0; padding-left:18px; font-size:13.5px; line-height:1.55; }
-  .list li { margin:0 0 6px; }
-  #tech .note a { color:inherit; }
-  @media (max-width:640px) { .bom { font-size:12px; } .bom th, .bom td { padding:6px 6px; } }
-  .note { max-width:1100px; margin:18px auto 0; font-size:12px; color:var(--muted); }
-  @media (max-width:600px) { .foot { display:none; } .panel { padding:12px 14px; } }
+  /* Language switch: large, always visible, top centre */
+  .lang { position:fixed; top:12px; left:50%; transform:translateX(-50%); z-index:10; display:flex; gap:0; padding:4px; border-radius:999px;
+    background:var(--panel); border:1px solid var(--line); box-shadow:0 6px 24px rgba(43,35,38,.16); }
+  .lang button { border:0; background:transparent; min-width:104px; min-height:44px; padding:0 18px; font-size:16px; font-weight:600; border-radius:999px; color:var(--muted); }
+  .lang button.on { background:var(--deep); color:#fff; }
+  .lang button:hover { border-color:transparent; color:var(--ink); }
+  .lang button.on:hover { color:#fff; }
+  #legacy { display:none; }
+  @media (max-width:600px) { .foot { display:none; } .panel { padding:12px 14px; max-height:46%; } .lang button { min-width:92px; padding:0 12px; } .info { top:70px; max-height:44%; } }
+  @media (prefers-reduced-motion:reduce) { * { transition:none !important; animation:none !important; } }
 </style>
 <script type="importmap">
 { "imports": {
-  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  "three": "../vendor/three/build/three.module.js",
+  "three/addons/": "../vendor/three/addons/"
 } }
 </script>
 </head>
 <body>
-<canvas id="c"></canvas>
+<canvas id="c" aria-label="3D"></canvas>
+
+<div class="lang" role="group" id="langBox"><button type="button" data-lang="de" class="on">Deutsch</button><button type="button" data-lang="en">English</button></div>
 
 <div class="panel" id="panel">
-  <div class="head" id="panelHead"><h1>JAAN</h1><span class="toggle" id="toggleTxt">einklappen</span></div>
+  <div class="head" id="panelHead"><h1>JAAN</h1><span class="toggle" id="toggleTxt"></span></div>
   <div class="body">
-    <div class="sub" id="subTxt">Wandspender, 3D-Entwurf</div>
-    <div class="row"><span class="lbl">Modell</span><button data-model="jaan" class="on">1 JAAN</button><button data-model="julika">2 Entwurf Julika</button></div>
-    <details open><summary>Design</summary>
-      <div class="row jaanOnly"><span class="lbl">Form</span><select id="styleSel"></select></div>
-      <div class="row jaanOnly"><span class="lbl">Fenster</span><select id="winSel"></select></div>
-      <div class="row jaanOnly"><span class="lbl">Fächer</span>
-        <button data-n="3" class="on">3 Fächer</button><button data-n="5">5 Fächer</button></div>
-      <div class="row" id="bodyRow"><span class="lbl">Gehäuse</span></div>
-      <div class="row"><span class="lbl">Oberfläche</span><select id="finishSel"></select></div>
-      <div class="row" id="accentRow"><span class="lbl">Akzent</span></div>
-      <div class="row jaanOnly"><span class="lbl">Details</span><select id="detailSel"></select></div>
-      <div class="sub" style="margin:10px 0 2px">Farben einzeln</div>
-      <div class="row jaanOnly" id="frontRow"><span class="lbl">Klappe</span></div>
-      <div class="row julOnly"><span class="lbl">Türen</span><button id="jMirOn" class="on">Spiegel</button><button id="jMirOff">Matt wie Gehäuse</button></div>
-      <div class="row julOnly" id="shelfRow"><span class="lbl">Ablage</span></div>
-      <div class="row" id="stationRow"><span class="lbl">Innen</span></div>
-      <div class="row jaanOnly" id="capRow"><span class="lbl">Deckel</span></div>
-      <div class="row" id="metalRow"><span class="lbl">Metall</span></div>
-      <div class="row" id="inkRow"><span class="lbl">Schrift</span></div>
-      <div class="row"><span class="lbl">Logo</span><select id="logoSel"></select></div>
-      <div class="row"><button id="openLogos">Alle Logo-Entwürfe ansehen</button></div>
+    <div class="sub" id="subTxt"></div>
+    <div class="row"><span class="lbl" data-i18n="lblModel"></span><button data-n="3" class="on">JAAN 3</button><button data-n="5">JAAN 5</button></div>
+    <div class="hint" data-i18n="modelHint"></div>
+    <details open><summary data-i18n="sumDesign"></summary>
+      <div class="row" id="bodyRow"><span class="lbl" data-i18n="lblBody"></span></div>
+      <div class="row" id="accentRow"><span class="lbl" data-i18n="lblAccent"></span></div>
+      <div class="row" id="metalRow"><span class="lbl" data-i18n="lblMetal"></span></div>
     </details>
-    <details open><summary>Badezimmer</summary>
-      <div class="row"><span class="lbl">Bad</span><select id="roomSel"></select></div>
-      <div class="row"><span class="lbl">Platz</span><select id="placeSel"></select></div>
-      <div class="row"><span class="lbl">Höhe</span><input type="range" id="lift" min="-10" max="10" step="1" value="0"><span id="liftTxt" class="val">0 cm</span></div>
-      <div class="row"><span class="lbl">Steckdose</span><input type="range" id="socket" min="0" max="60" step="1" value="18"><span id="socketTxt" class="val"></span></div>
-      <div class="hint" id="cableTxt"></div>
-      <div class="row"><span class="lbl">Zoom</span><button id="zoomOut" aria-label="Rauszoomen">−</button><input type="range" id="zoom" min="0" max="100" step="1" value="35"><button id="zoomIn" aria-label="Reinzoomen">+</button></div>
-      <div class="row"><span class="lbl">Ansicht</span>
-        <button data-view="room" class="on">Durchs Bad laufen</button><button data-view="near">Gerät im Bad</button><button data-view="studio">Nur Gerät</button></div>
+    <details open><summary data-i18n="sumRoom"></summary>
+      <div class="row"><span class="lbl" data-i18n="lblRoom"></span><select id="roomSel"></select></div>
+      <div class="row"><span class="lbl" data-i18n="lblZoom"></span><button id="zoomOut" data-i18n-aria="zoomOut">−</button><input type="range" id="zoom" min="0" max="100" step="1" value="35" data-i18n-aria="zoom"><button id="zoomIn" data-i18n-aria="zoomIn">+</button></div>
+      <div class="row"><span class="lbl" data-i18n="lblView"></span>
+        <button data-view="near" data-i18n="viewNear"></button><button data-view="studio" data-i18n="viewStudio"></button><button data-view="room" data-i18n="viewRoom"></button></div>
     </details>
-    <details open><summary>Ausprobieren</summary>
-      <div class="row"><span class="lbl">Klappe</span><button id="openBtn">Klappe öffnen</button></div>
-      <div class="row" id="swapRow"><span class="lbl" id="swapLbl">Kapsel tauschen</span></div>
-      <div class="row" id="dispRow"><span class="lbl">Ausgeben</span></div>
-      <div class="sub" style="margin:8px 0 0">Menge pro Portion (in der App per Bluetooth einstellbar)</div>
+    <details open><summary data-i18n="sumTry"></summary>
+      <div class="row"><span class="lbl" data-i18n="lblFlap"></span><button id="openBtn"></button></div>
+      <div class="row" id="swapRow"><span class="lbl" data-i18n="lblSwap"></span></div>
+      <div class="row" id="dispRow"><span class="lbl" data-i18n="lblDisp"></span></div>
+      <div class="sub" style="margin:8px 0 0" data-i18n="doseHint"></div>
       <div id="doseRows"></div>
-      <div class="row"><span class="lbl">Aufbau</span><button id="explodeBtn">Explosionsansicht</button><button id="weightBtn">Gewicht</button><button id="sizeBtn">Größenvergleich</button><button id="xrayBtn">Durchsichtig</button><button id="accBtn" class="julOnly">Zubehör</button></div>
-      <div class="row"><span class="lbl">Projekt</span><button id="techBtn">Technik und Kosten</button></div>
-      <div class="row"><span class="lbl">Teile</span><button id="dotsBtn" class="on">Punkte zeigen</button></div>
+      <div class="row"><span class="lbl" data-i18n="lblBuild"></span><button id="explodeBtn" data-i18n="explode"></button><button id="weightBtn" data-i18n="weight"></button><button id="sizeBtn" data-i18n="sizeCmp"></button><button id="xrayBtn" data-i18n="xray"></button></div>
+      <div class="row"><span class="lbl" data-i18n="lblDots"></span><button id="dotsBtn" class="on" data-i18n="dotsBtn"></button></div>
     </details>
-    <details open><summary>Teile einzeln ansehen</summary>
+    <details open><summary data-i18n="sumParts"></summary>
       <div class="row" id="partsRow"></div>
     </details>
     <div class="dims" id="dims"></div>
-    <div class="hint">Laufen: ins Bild klicken, dann lenkt die Maus deinen Blick wie bei Minecraft. W A S D = gehen, Leertaste = hoch, Shift = runter, Strg = schneller, Esc = Maus loslassen.<br>Gerät im Bad / Nur Gerät: ziehen = drehen, scrollen = zoomen.<br>Auf ein Teil oder einen Punkt tippen = was es macht und woraus es ist.</div>
+    <div class="hint" data-i18n="walkHint" style="white-space:pre-line"></div>
   </div>
 </div>
 <div id="dots"></div>
 <div id="cross"></div>
-<div id="pad"><button data-k="arrowup">▲</button><button data-k="arrowleft">◀</button><button data-k="arrowdown">▼</button><button data-k="arrowright">▶</button><button data-k="up">hoch</button><button data-k="down">runter</button></div>
+<div id="pad"><button data-k="arrowup">▲</button><button data-k="arrowleft">◀</button><button data-k="arrowdown">▼</button><button data-k="arrowright">▶</button><button data-k="up" data-i18n="padUp"></button><button data-k="down" data-i18n="padDown"></button></div>
 <div class="info" id="info">
-  <button class="x" id="infoClose" aria-label="Schließen">×</button>
+  <button class="x" id="infoClose" data-i18n-aria="close">×</button>
   <h3 id="infoTitle"></h3>
-  <div class="k">Funktion</div><p id="infoF"></p>
-  <div class="k">Material</div><p id="infoM"></p>
-  <button id="infoOpen" class="openhint">Klappe öffnen, um es zu sehen</button>
-  <div class="nav"><button id="prevPart" aria-label="Vorheriges Teil">◀</button><button id="isoBtn">Nur dieses Teil</button><button id="nextPart" aria-label="Nächstes Teil">▶</button></div>
-  <div class="fine">Vorschlag, im Team noch zu entscheiden.</div>
+  <div class="k" data-i18n="kFunction"></div><p id="infoF"></p>
+  <div class="k" data-i18n="kMaterial"></div><p id="infoM"></p>
+  <button id="infoOpen" class="openhint" data-i18n="infoOpen"></button>
+  <div class="nav"><button id="prevPart" data-i18n-aria="prev">◀</button><button id="isoBtn"></button><button id="nextPart" data-i18n-aria="next">▶</button></div>
+  <div class="fine" data-i18n="fine"></div>
 </div>
-<div class="foot">3D-Entwurf mit KI erstellt, 20.10.2026. Maße geschätzt. Oberflächen: Poly Haven (CC0).</div>
+<div class="foot" data-i18n="foot"></div>
 
-<div id="logos">
-  <header><h2>JAAN Logo-Entwürfe</h2><button id="closeLogos">Zurück zum 3D-Modell</button></header>
-  <div class="grid" id="logoGrid"></div>
-  <div class="note">Logo-Entwürfe mit KI erstellt, 20.10.2026. Schriften: Cormorant Garamond, Jost, Bodoni Moda, Italiana (Google Fonts, frei nutzbar).</div>
-</div>
-
-<div id="tech">
-  <header><h2>Technik und Kosten</h2><button id="closeTech">Zurück zum 3D-Modell</button></header>
-  <nav class="tabs"><button data-t="t1" class="on">Verbindungen</button><button data-t="t2">Stückliste</button><button data-t="t3">Kapseln</button><button data-t="t4">Funktionen und Ideen</button><button data-t="t5">Im Karton</button><button data-t="t6">Machbarkeit</button><button data-t="t7">Farben</button><button data-t="t8">Modell 2: Julika</button></nav>
-
-  <section id="t1" class="tab on">
-    <p class="lead">Wie alles verbunden ist (Design D, 3 Fächer). Rot = Strom, Blau = Steuerung und Daten, Grau = Mechanik.</p>
-    <svg viewBox="0 0 960 560" class="diagram" role="img" aria-label="Schaltplan des Spenders">
-      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8A817A"/></marker></defs>
-      <g class="ln red"><path d="M120 70 V120"/><path d="M120 180 V230"/><path d="M120 290 V340"/><path d="M210 370 H270 V330 H330"/></g>
-      <g class="bx pw"><rect x="30" y="20" width="180" height="50" rx="10"/><text x="120" y="50">Steckdose 230 V</text>
-        <rect x="30" y="120" width="180" height="60" rx="10"/><text x="120" y="146">Steckernetzteil</text><text x="120" y="166" class="s">12 V, 3 A (im Stecker)</text>
-        <rect x="30" y="230" width="180" height="60" rx="10"/><text x="120" y="256">Kabel 1,5 m</text><text x="120" y="276" class="s">Ø 3,5 mm, 2 Adern</text>
-        <rect x="30" y="340" width="180" height="60" rx="10"/><text x="120" y="366">Kabelaufroller</text><text x="120" y="386" class="s">Feder + Schleifring</text></g>
-      <g class="bx main"><rect x="330" y="200" width="250" height="160" rx="14"/><text x="455" y="236" class="b">Steuerplatine</text>
-        <text x="455" y="262" class="s">ESP32-C3 (Bluetooth)</text><text x="455" y="282" class="s">3 Motortreiber TMC2209</text><text x="455" y="302" class="s">NFC-Leser, LED-Treiber</text><text x="455" y="322" class="s">Schalter für Peltier und Lüfter</text><text x="455" y="342" class="s">12 V → 3,3 V Wandler</text></g>
-      <g class="ln blue">
-        <path d="M580 220 H690 V50 H720" marker-end="url(#ar)"/><path d="M580 240 H700 V125 H720" marker-end="url(#ar)"/><path d="M580 260 H710 V200 H720" marker-end="url(#ar)"/>
-        <path d="M580 280 H720" marker-end="url(#ar)"/><path d="M580 300 H710 V355 H720" marker-end="url(#ar)"/><path d="M580 320 H700 V430 H720" marker-end="url(#ar)"/><path d="M580 340 H690 V505 H720" marker-end="url(#ar)"/>
-        <path d="M455 200 V130" marker-end="url(#ar)"/></g>
-      <g class="bx out">
-        <rect x="720" y="25" width="215" height="50" rx="10"/><text x="828" y="47">3 Schrittmotoren</text><text x="828" y="65" class="s">je 1 Teleskop-Spindel</text>
-        <rect x="720" y="100" width="215" height="50" rx="10"/><text x="828" y="122">3 IR-Sensoren</text><text x="828" y="140" class="s">Hand unter der Düse</text>
-        <rect x="720" y="175" width="215" height="50" rx="10"/><text x="828" y="197">NFC-Antennen</text><text x="828" y="215" class="s">lesen den Kapsel-Chip</text>
-        <rect x="720" y="255" width="215" height="50" rx="10"/><text x="828" y="277">Lichtleiste (LEDs)</text><text x="828" y="295" class="s">Ausgabe, Routine, Füllstand</text>
-        <rect x="720" y="330" width="215" height="50" rx="10"/><text x="828" y="352">Peltier + Lüfter</text><text x="828" y="370" class="s">mit Temperaturfühler</text>
-        <rect x="720" y="405" width="215" height="50" rx="10"/><text x="828" y="427">Klappen-Sensor</text><text x="828" y="445" class="s">Hall-Sensor am Magneten</text>
-        <rect x="720" y="480" width="215" height="50" rx="10"/><text x="828" y="502">Typenschild, Taste</text><text x="828" y="520" class="s">Reset und Kopplung</text></g>
-      <g class="bx app"><rect x="370" y="70" width="170" height="60" rx="30"/><text x="455" y="96">App (Handy)</text><text x="455" y="116" class="s">Menge, Füllstand, Bestellen</text></g>
-      <g class="ln grey"><path d="M720 50 H660 V420 H600 V440"/></g>
-      <g class="bx mech"><rect x="300" y="430" width="300" height="100" rx="10"/><text x="450" y="458">Mechanik pro Fach</text><text x="450" y="482" class="s">Motor → Spindel → Druckteller → Kolben</text><text x="450" y="502" class="s">→ Produkt → Schlitzventil → Messingdüse</text><text x="450" y="522" class="s">Kapsel steht auf Dichtring, Stäbchen hält sie fest</text></g>
-    </svg>
-    <p class="note2">Im 3D-Modell: Klappe öffnen und auf „Elektroanschluss innen“ oder „Steuerung“ tippen, dann „Nur dieses Teil“. Die braunen Leitungen sind der Kabelbaum von der Platine zu Motoren, Sensoren und Licht.</p>
-  </section>
-
-  <section id="t2" class="tab">
-    <p class="lead">Was man kaufen müsste, für ein Gerät mit 3 Fächern. <b>Prototyp</b> = einzeln im Handel gekauft. <b>Serie</b> = Schätzung pro Stück bei etwa 5.000 Geräten. Preise inkl. Mehrwertsteuer bei Handelspreisen, sonst netto. Mit * markierte Werte sind Schätzungen ohne Angebot.</p>
-    <div class="tw"><table class="bom">
-      <thead><tr><th>Teil</th><th>Wo kaufen</th><th>Prototyp</th><th>Serie</th></tr></thead>
-      <tbody>
-        <tr class="grp"><td colspan="4">Elektronik</td></tr>
-        <tr><td>Mikrocontroller ESP32-C3 (Bluetooth, WLAN)</td><td>Mouser, Digi-Key</td><td>4,00 €</td><td>2,50 €</td></tr>
-        <tr><td>3 Schrittmotoren 15 mm mit Gewindespindel</td><td>eBay, Fruugo; Serie: Hersteller in China</td><td>24,00 €</td><td>7,50 €</td></tr>
-        <tr><td>3 Teleskop-Spindeln (4 Rohre, Druckteller)*</td><td>Sonderanfertigung (Drehteile)</td><td>45,00 €</td><td>9,00 €</td></tr>
-        <tr><td>3 Motortreiber TMC2209</td><td>Mouser, Newark</td><td>15,00 €</td><td>7,80 €</td></tr>
-        <tr><td>3 IR-Näherungssensoren VCNL4040</td><td>RS Components</td><td>4,50 €</td><td>2,40 €</td></tr>
-        <tr><td>NFC-Leser mit 3 Antennen*</td><td>Mouser, AliExpress</td><td>10,00 €</td><td>2,00 €</td></tr>
-        <tr><td>Hall-Sensor (Klappe) und Temperaturfühler*</td><td>Mouser</td><td>2,00 €</td><td>0,40 €</td></tr>
-        <tr><td>Platine, gefertigt und bestückt*</td><td>JLCPCB, Eurocircuits</td><td>25,00 €</td><td>6,00 €</td></tr>
-        <tr><td>LED-Lichtleiste mit mattem Diffusor*</td><td>Elektronikhandel</td><td>4,00 €</td><td>1,00 €</td></tr>
-        <tr class="grp"><td colspan="4">Kühlung</td></tr>
-        <tr><td>Peltier-Element (TEC1-127xx)</td><td>Mouser, eBay</td><td>9,29 €</td><td>2,00 €</td></tr>
-        <tr><td>Heatpipe, Kühlrippen, Aluplatte*</td><td>Elektronikhandel</td><td>10,00 €</td><td>3,00 €</td></tr>
-        <tr><td>Lüfter 30 mm, leise*</td><td>Elektronikhandel</td><td>4,00 €</td><td>1,20 €</td></tr>
-        <tr class="grp"><td colspan="4">Strom</td></tr>
-        <tr><td>Steckernetzteil 12 V, 3 A</td><td>eBay, Reichelt</td><td>10,00 €</td><td>4,00 €</td></tr>
-        <tr><td>Kabelaufroller mit Feder, Schleifring, 1,5 m Kabel*</td><td>Sonderanfertigung</td><td>15,00 €</td><td>3,00 €</td></tr>
-        <tr class="grp"><td colspan="4">Gehäuse und Mechanik</td></tr>
-        <tr><td>Gehäuse, Klappe, Station, Rückwand (PC/ABS, matt)*</td><td>Prototyp: 3D-Druck und Lack; Serie: Spritzguss</td><td>80,00 €</td><td>6,00 €</td></tr>
-        <tr><td>3 Fenster (PMMA, entspiegelt)*</td><td>Laserzuschnitt; Serie: Spritzguss</td><td>6,00 €</td><td>0,60 €</td></tr>
-        <tr><td>Push-Latch (Druckverschluss)</td><td>eBay, Emuca</td><td>7,00 €</td><td>0,80 €</td></tr>
-        <tr><td>2 Scharniere mit Gasfeder und Dämpfer*</td><td>Möbelbeschläge</td><td>15,00 €</td><td>3,00 €</td></tr>
-        <tr><td>Magnete, Silikondichtung, Schrauben*</td><td>Baumarkt, Online</td><td>5,00 €</td><td>1,00 €</td></tr>
-        <tr><td>3 Messingdüsen mit Schläuchen*</td><td>Drehteile</td><td>15,00 €</td><td>3,00 €</td></tr>
-        <tr><td>Wandplatte Edelstahl und 4 Klebepads*</td><td>Laserzuschnitt, tesa/3M</td><td>12,00 €</td><td>2,50 €</td></tr>
-        <tr class="grp"><td colspan="4">Sonstiges</td></tr>
-        <tr><td>Montage und Endtest*</td><td>Prototyp: selbst</td><td>0,00 €</td><td>6,00 €</td></tr>
-        <tr><td>Verpackung und Anleitung*</td><td></td><td>0,00 €</td><td>3,00 €</td></tr>
-        <tr class="sum"><td colspan="2">Summe pro Gerät</td><td>ca. 321 €</td><td>ca. 78 €</td></tr>
-      </tbody>
-    </table></div>
-    <h3>Einmalige Kosten (Schätzung)</h3>
-    <ul class="list">
-      <li><b>Spritzgussformen</b> für Gehäuse, Klappe, Station, Rückwand und Fenster: etwa 50.000 bis 100.000 €. Ratgeber nennen für eine Stahlform im Schnitt etwa 25.000 $, von wenigen Tausend für einfache Aluformen bis über 100.000 $.</li>
-      <li><b>Prüfungen und Zulassung</b> (CE, elektrische Sicherheit, Funk für Bluetooth, Spritzwasser IPX4): etwa 10.000 bis 20.000 €*.</li>
-      <li><b>App</b> (iPhone und Android) und Platinen-Entwicklung: bei einem Studentenprojekt Eigenleistung, sonst schnell 30.000 € und mehr*.</li>
-      <li>Auf 5.000 Geräte verteilt sind die Formen etwa <b>10 bis 20 € pro Gerät</b>.</li>
-    </ul>
-    <h3>Rechnung Verkaufspreis</h3>
-    <ul class="list">
-      <li>Preis: <b>320 €</b> inklusive Mehrwertsteuer (Team-Entscheidung 20.10.2026), das sind 269 € netto. Damit liegt JAAN klar im Premium-Bereich.</li>
-      <li>Davon gehen ab: etwa 78 € Herstellung, etwa 12 € für das Starter-Set im Karton (3 Kapseln, Zubehör, siehe „Im Karton“) und etwa 15 € Anteil an den Formen. Es bleiben <b>rund 164 €</b> für Versand, Werbung, Händler, Rückgaben, Garantie und Gewinn.</li>
-      <li>Bei 320 € erwartet man mehr als ein gutes Gerät: 3 Jahre Garantie, eine schöne Verpackung, persönliche Beratung zur Routine in der App. Das ist in der Rechnung oben drin.</li>
-      <li>Ein Händler (Parfümerie, Concept Store) behält meist 30 bis 50 % vom Preis. Verkauft ihr selbst online, bleibt deutlich mehr.*</li>
-    </ul>
-  </section>
-
-  <section id="t3" class="tab">
-    <p class="lead">Kosten und Preis einer Kapsel (100 ml) in Serie. Alle Werte sind Schätzungen aus den Quellen unten.</p>
-    <div class="tw"><table class="bom">
-      <thead><tr><th>Teil der Kapsel</th><th colspan="3">Kosten pro Stück</th></tr></thead>
-      <tbody>
-        <tr><td>Hülle (PP, leicht durchsichtig)</td><td colspan="3">0,25 €</td></tr>
-        <tr><td>Deckel mit Membran für das Stäbchen</td><td colspan="3">0,12 €</td></tr>
-        <tr><td>Boden mit Schlitzventil aus Silikon</td><td colspan="3">0,15 €</td></tr>
-        <tr><td>Kolben mit Dichtlippe</td><td colspan="3">0,10 €</td></tr>
-        <tr><td>NFC-Chip (NTAG213, erkennt Produkt und Füllstand)</td><td colspan="3">0,10 €</td></tr>
-        <tr><td>Etikett hinten</td><td colspan="3">0,05 €</td></tr>
-        <tr><td>Befüllen, Verschließen, Prüfen</td><td colspan="3">0,30 €</td></tr>
-        <tr class="sum"><td>Leere Kapsel</td><td colspan="3">ca. 1,10 €</td></tr>
-      </tbody>
-    </table></div>
-    <div class="tw"><table class="bom">
-      <thead><tr><th>Produkt (100 ml)</th><th>Inhalt</th><th>Kapsel gesamt</th><th>Preis-Vorschlag</th><th>hält etwa</th><th>pro Monat</th></tr></thead>
-      <tbody>
-        <tr><td>Toner</td><td>1,50 €</td><td>2,60 €</td><td><b>16 €</b></td><td>7 Wochen</td><td>ca. 10 €</td></tr>
-        <tr><td>Cleanser</td><td>2,50 €</td><td>3,60 €</td><td><b>19 €</b></td><td>9 Wochen</td><td>ca. 9 €</td></tr>
-        <tr><td>Creme</td><td>5,00 €</td><td>6,10 €</td><td><b>29 €</b></td><td>4 Monate</td><td>ca. 7 €</td></tr>
-        <tr><td>Serum (5er-Gerät)</td><td>7,00 €</td><td>8,10 €</td><td><b>34 €</b></td><td>5 Monate</td><td>ca. 7 €</td></tr>
-        <tr class="sum"><td colspan="5">Routine mit 3 Kapseln (Cleanser, Toner, Creme), zweimal täglich</td><td>ca. 26 € / Monat</td></tr>
-      </tbody>
-    </table></div>
-    <ul class="list">
-      <li><b>Inhalt:</b> Lohnhersteller verlangen für eine einfache Feuchtigkeitscreme etwa 1,50 bis 3 $ pro 50 ml, für Premium-Cremes 3,50 bis 6 $. Daraus die Werte oben für 100 ml.</li>
-      <li><b>Preise:</b> Bei Kosmetik ist der Verkaufspreis üblich 2- bis 5-mal so hoch wie der Einkauf, bei Premium-Marken mehr. Die Vorschläge liegen etwa beim 5-Fachen, weil davon Mehrwertsteuer, Versand und Werbung bezahlt werden.</li>
-      <li><b>JAAN Fill:</b> leere Kapsel zum Selbstbefüllen, etwa <b>2,90 €</b> (3er-Set 7,90 €). Befüllt wird von unten durch das Ventil mit einem kleinen Fülladapter: Das Produkt schiebt den Kolben dabei nach oben.</li>
-      <li><b>Abo:</b> Die App merkt, wann eine Kapsel leer wird, und schickt rechtzeitig Nachschub, 10 % günstiger.</li>
-      <li><b>Rückgabe:</b> Leere Kapseln im beigelegten Umschlag zurückschicken. Hülle und Kolben werden recycelt, das passt zum Premium-Anspruch.</li>
-    </ul>
-  </section>
-
-  <section id="t4" class="tab">
-    <p class="lead">Was schon im Modell ist und was man noch einfach dazubauen kann, ohne dass es kompliziert wird.</p>
-    <h3>Im Modell umgesetzt</h3>
-    <ul class="list">
-      <li><b>Push-to-open:</b> Ein kurzer Druck, die Klappe hebt sich von selbst.</li>
-      <li><b>Stäbchen fahren beim Öffnen automatisch hoch</b> (Hall-Sensor merkt die offene Klappe). Nach dem Schließen fahren sie wieder herunter, bis sie den Kolben spüren, und drücken die Kapsel dabei auf den Dichtring. Kein Knopf, nichts zu merken.</li>
-      <li><b>Routine-Licht:</b> Nach einem Produkt leuchtet für ein paar Sekunden leicht das Licht unter dem nächsten Schritt (1 Cleanser, 2 Toner, 3 Creme). So braucht man keine Beschriftung.</li>
-      <li><b>Tropfstopp:</b> Nach jeder Portion dreht der Motor ein kleines Stück zurück, das Ventil schließt sofort.</li>
-      <li><b>Füllstand:</b> Man sieht ihn am Kolben im Fenster. Ist eine Kapsel fast leer, blinkt das Licht leicht.</li>
-    </ul>
-    <h3>Einfach dazubaubar (nur Software, keine neuen Teile)</h3>
-    <ul class="list">
-      <li><b>Falsche Kapsel erkannt:</b> Steckt der Toner im Cremefach, liest der Chip das, und das Licht blinkt zweimal.</li>
-      <li><b>Nachtlicht:</b> Nähert sich nachts eine Hand, leuchtet die Lichtleiste ganz schwach.</li>
-      <li><b>Kindersicherung:</b> Ausgabe nur, wenn die Hand eine Sekunde ruhig hält. In der App an- und ausschaltbar.</li>
-      <li><b>Morgen und Abend:</b> In der App zwei Mengen einstellen, zum Beispiel abends mehr Creme. Das Gerät wählt nach der Uhrzeit.</li>
-      <li><b>Urlaubsmodus:</b> Kühlung aus, wenn eine Woche niemand das Gerät benutzt hat. Das spart Strom.</li>
-    </ul>
-    <h3>Bewusst weggelassen</h3>
-    <ul class="list">
-      <li><b>Tropfschale:</b> Sie würde genau da sitzen, wo die Hand hin soll.</li>
-      <li><b>Display:</b> teuer, glänzt und lenkt vom ruhigen Design ab. Die App reicht.</li>
-      <li><b>Akku statt Kabel:</b> Die Kühlung braucht dafür zu viel Strom.</li>
-    </ul>
-  </section>
-
-  <section id="t5" class="tab">
-    <p class="lead">Was beim Kauf für 320 € im Karton liegt, und was man dazukaufen kann. Vorschlag, im Team zu entscheiden.</p>
-    <h3>Im Karton</h3>
-    <ul class="list">
-      <li><b>Der Spender</b>, Klappe und Station vormontiert, Stecker eingerollt.</li>
-      <li><b>Starter-Set:</b> 3 volle Kapseln (Cleanser, Toner, Creme), reicht für etwa zwei Monate.</li>
-      <li><b>Wandplatte</b> mit 4 Klebepads (ohne Bohren) und zusätzlich 2 Schrauben mit Dübeln.</li>
-      <li><b>Montage-Schablone aus Papier</b> mit Wasserwaage zum Ausschneiden: an die Wand halten, Höhe und Abstand zur Steckdose prüfen, dann kleben.</li>
-      <li><b>Fülladapter</b> für JAAN Fill (selbst befüllen) und eine leere Fill-Kapsel zum Ausprobieren.</li>
-      <li><b>Mikrofasertuch</b> für die matte Oberfläche und eine kleine Reinigungsbürste für die Düsen.</li>
-      <li><b>Kurzanleitung</b> auf einer Karte mit QR-Code zur App, sonst kein Papierheft.</li>
-      <li><b>Rücksende-Umschlag</b> für die ersten leeren Kapseln (Recycling).</li>
-      <li><b>Verpackung:</b> fester Karton mit Magnetdeckel, Einsatz aus Pappe statt Styropor. Das Auspacken gehört bei 320 € zum Erlebnis.</li>
-    </ul>
-    <h3>Zubehör zum Dazukaufen</h3>
-    <ul class="list">
-      <li><b>Wechselfronten</b> in den anderen Gehäusefarben (Rosé, Sand, Salbei, Graphit), einfach Klappe tauschen. Etwa 39 €.</li>
-      <li><b>Düsen-Set</b> zum Wechseln (Messing, gebürstet oder Edelstahl). Etwa 19 €.</li>
-      <li><b>Reise-Kapselhülle:</b> Eine Kapsel passt in eine Hülle mit kleinem Druckknopf zum Ausgeben, für unterwegs. Etwa 25 €.</li>
-      <li><b>Kabelblende</b> in Gehäusefarbe, falls die Steckdose weiter weg ist. Etwa 15 €.</li>
-      <li><b>Geschenk-Gutschein</b> für Kapseln (Abo verschenken).</li>
-    </ul>
-  </section>
-
-  <section id="t6" class="tab">
-    <p class="lead">Geht das wirklich? Jedes Teil einzeln geprüft. <span class="amp g"></span> machbar mit bekannten Teilen, <span class="amp y"></span> machbar, aber testen oder anpassen, <span class="amp r"></span> großes Risiko. Rechnungen mit Annahmen, im Prototyp nachmessen.</p>
-    <div class="tw"><table class="bom wrap">
-      <thead><tr><th></th><th>Teil</th><th>Einschätzung</th></tr></thead>
-      <tbody>
-        <tr><td><span class="amp g"></span></td><td>Gehäuse, Push-to-open, Scharniere, Gasfeder</td><td>Standardteile aus Möbelbau und Elektronik.</td></tr>
-        <tr><td><span class="amp g"></span></td><td>Kapsel mit Kolben (Airless)</td><td>Gibt es seit Jahren bei Airless-Kosmetikflaschen, nur die Form ist neu.</td></tr>
-        <tr><td><span class="amp g"></span></td><td>Elektronik, App, NFC-Chip, Sensoren</td><td>Alles Standard, günstig, gut dokumentiert.</td></tr>
-        <tr><td><span class="amp g"></span></td><td>Wandmontage</td><td>Voll etwa 1,8 kg. 4 Klebeschrauben tragen laut Händler bis 3 kg pro Stück, genug Reserve auch beim Drücken auf die Klappe.</td></tr>
-        <tr><td><span class="amp y"></span></td><td>Hohldorn und Schlitzventil</td><td>Das Prinzip gibt es bei Kaffeekapseln und Medizinventilen. Dichtheit und Nachtropfen müssen getestet werden.</td></tr>
-        <tr><td><span class="amp y"></span></td><td>Motorkraft für zähe Creme</td><td>Braucht etwa 40 bis 50 N (Rechnung unten). Kleine 15-mm-Motoren sind dafür vermutlich zu schwach, also stärkerer Motor mit Getriebe, etwa +5 € pro Gerät.</td></tr>
-        <tr><td><span class="amp y"></span></td><td>Kühlung im Bad</td><td>Technisch einfach, aber nach dem Duschen droht Kondenswasser an kalten Kapseln (Rechnung unten). Lösung: Feuchtesensor, nur leicht kühlen.</td></tr>
-        <tr><td><span class="amp y"></span></td><td>Düse sauber halten</td><td>Cremereste trocknen an. Tropfstopp und abnehmbare Düsen helfen. Im Test über Wochen prüfen.</td></tr>
-        <tr><td><span class="amp r"></span></td><td>Teleskop-Spindel</td><td>Gibt es groß (Hubsäulen in Schreibtischen), in dieser Größe aber nur als Sonderanfertigung: teuer, Risiko von Spiel und Klemmen. Ausweg: einfache Spindel, dafür Gerät etwa 4 cm höher.</td></tr>
-        <tr><td><span class="amp y"></span></td><td>Geld und Zulassung</td><td>Formen und Prüfungen etwa 60.000 bis 120.000 € vor dem ersten Verkauf. Die Kapseln brauchen als Kosmetik eine Sicherheitsbewertung nach EU-Kosmetikverordnung.</td></tr>
-      </tbody>
-    </table></div>
-    <h3>Rechnung 1: Wie stark muss der Motor drücken?</h3>
-    <ul class="list">
-      <li>Kolbenfläche bei 4,6 cm Innendurchmesser: <b>16,6 cm²</b>.</li>
-      <li>Annahmen: Creme fließt durch einen Kanal von 3 mm Durchmesser und 4 cm Länge (Dorn, Schlauch, Düse). 0,4 ml kommen in 2 Sekunden. Zähigkeit im Kanal etwa 5 Pa·s, denn Creme wird beim Fließen dünner.</li>
-      <li>Druck nach dem Gesetz von Hagen-Poiseuille: Δp = 8 · η · L · Q / (π · r⁴) = 8 · 5 · 0,04 · 0,0000002 / (π · 0,0015⁴) ≈ <b>0,2 bar</b>.</li>
-      <li>Kraft = Druck × Fläche = 20.000 Pa × 0,00166 m² ≈ <b>33 N</b>. Dazu kommt die Reibung der Dichtlippe, etwa 5 bis 10 N. Zusammen <b>etwa 40 bis 50 N</b>, so viel wie 4 bis 5 kg Gewicht.</li>
-      <li>Toner fließt wie Wasser und braucht fast keine Kraft.</li>
-      <li>Wichtig fürs Design: Kraft = Druck × Fläche. Eine schmalere Kapsel braucht weniger Kraft, ein breiterer Kanal in der Düse auch.</li>
-    </ul>
-    <h3>Rechnung 2: Kondenswasser nach dem Duschen</h3>
-    <ul class="list">
-      <li>Nach dem Duschen hat das Bad etwa 24 °C und 85 % Luftfeuchte. Dann bildet sich Wasser an allem, was kälter als etwa <b>21 °C</b> ist (Taupunkt).</li>
-      <li>Normal sind etwa 22 °C und 60 %, der Taupunkt liegt dann bei etwa 14 °C.</li>
-      <li>Kapseln mit 16 °C würden also nach jedem Duschen beschlagen. Lösung: Ein Feuchtesensor (etwa 1 €) pausiert die Kühlung, solange die Luft sehr feucht ist. Normal nur auf etwa 4 °C unter Raumtemperatur kühlen.</li>
-    </ul>
-    <h3>Rechnung 3: Stromverbrauch der Kühlung</h3>
-    <ul class="list">
-      <li>Durch die Wände dringen bei guter Dämmung etwa 2 bis 3 W Wärme ein. Ein Peltier-Element braucht dafür etwa das Dreifache an Strom, also <b>etwa 6 W</b>.</li>
-      <li>6 W × 24 h × 365 Tage ≈ 53 kWh im Jahr, bei 0,35 € pro kWh etwa <b>18 € Strom im Jahr</b>. Mit Urlaubsmodus und Nachtabsenkung weniger.</li>
-    </ul>
-  </section>
-
-  <section id="t7" class="tab">
-    <p class="lead">Ist es gut, dass man so viele Farben einstellen kann? Fürs Team zum Ausprobieren ja. Zum Verkaufen nein, jedenfalls nicht alles.</p>
-    <h3>Das Problem in Zahlen</h3>
-    <ul class="list">
-      <li>Im Modell: 5 Gehäuse × 7 Klappen × 6 Innenfarben × 5 Deckel × 4 Metalle × 4 Schriftfarben = <b>16.800 Kombinationen</b>.</li>
-      <li>Jede Farbe eines Plastikteils ist ein eigener Produktionslauf. Die Maschine muss umgestellt und gespült werden, etwa 100 bis 300 € pro Wechsel*. Jede Kombination müsste außerdem auf Lager liegen.</li>
-      <li>Beispiel mit 5.000 Geräten in 3 Farben, also etwa 1.700 pro Farbe: Verkauft sich eine Farbe 20 % schlechter, bleiben rund 340 Geräte liegen. Bei etwa 105 € Herstellkosten sind das <b>etwa 36.000 € festes Geld</b>.</li>
-    </ul>
-    <h3>Mein Vorschlag</h3>
-    <ul class="list">
-      <li><b>3 feste Editionen</b> statt freier Wahl: Weiß mit Messing, Sand mit Roségold, Graphit mit Edelstahl. Innen immer Greige, Deckel immer Warmgrau.</li>
-      <li><b>Wechselfronten</b> als Zubehör in 5 Farben (etwa 39 €). Eine Klappe kostet in Serie etwa 4 €*, das Lagerrisiko ist klein und der Gewinn groß. Wer mag, macht sein Gerät trotzdem persönlich.</li>
-      <li>Den <b>Konfigurator</b> mit allen Farben gibt es auf der Website und in der App, um Lust zu machen und zu zeigen, wie es im eigenen Bad aussieht. Kaufen kann man nur die Editionen plus Fronten.</li>
-      <li>Später kann man an den Bestellungen sehen, welche Farben gefragt sind, und erst dann eine neue Edition machen.</li>
-    </ul>
-  </section>
-
-  <section id="t8" class="tab">
-    <p class="lead">Modell 2 nach der Skizze von Julika (20.10.2026): hoch statt breit, Ablage oben, drei Türen mit Spiegel und Griffmulde, Nachfüllbeutel statt Kapseln, Kühlung in den Seitenwänden. Im 3D-Modell oben links unter „Modell“ umschalten. Was in der Skizze nicht stand, ist ein Vorschlag mit KI und im Team zu entscheiden.</p>
-    <h3>Wie die Kabel liegen</h3>
-    <svg viewBox="0 0 960 470" class="diagram" role="img" aria-label="Schaltplan von Modell 2">
-      <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8A817A"/></marker></defs>
-      <g class="ln red"><path d="M120 70 V120"/><path d="M120 180 V230"/><path d="M210 260 H330"/><path d="M580 230 H640 V60 H720"/><path d="M580 250 H660 V140 H720"/></g>
-      <g class="bx pw"><rect x="30" y="20" width="180" height="50" rx="10"/><text x="120" y="50">Steckdose 230 V</text>
-        <rect x="30" y="120" width="180" height="60" rx="10"/><text x="120" y="146">Stecker mit Netzteil</text><text x="120" y="166" class="s">12 V, 3 A</text>
-        <rect x="30" y="230" width="180" height="60" rx="10"/><text x="120" y="256">Kabel 1,5 m, fest</text><text x="120" y="276" class="s">Gummitülle unten rechts</text></g>
-      <g class="bx main"><rect x="330" y="190" width="250" height="140" rx="14"/><text x="455" y="226" class="b">Steuerplatine</text>
-        <text x="455" y="252" class="s">oben im Kanal hinter den Fächern</text><text x="455" y="272" class="s">ESP32-C3 (Bluetooth)</text><text x="455" y="292" class="s">3 Motortreiber, 2 Schalter Kühlung</text></g>
-      <g class="ln blue"><path d="M580 270 H690 V220 H720" marker-end="url(#ar2)"/><path d="M580 290 H700 V300 H720" marker-end="url(#ar2)"/><path d="M580 310 H690 V380 H720" marker-end="url(#ar2)"/><path d="M455 190 V130" marker-end="url(#ar2)"/></g>
-      <g class="bx out">
-        <rect x="720" y="35" width="215" height="50" rx="10"/><text x="828" y="57">3 Schlauchpumpen</text><text x="828" y="75" class="s">Motor hinter der Rückwand</text>
-        <rect x="720" y="115" width="215" height="50" rx="10"/><text x="828" y="137">2 Peltier + 2 Lüfter</text><text x="828" y="155" class="s">in beiden Seitenwänden</text>
-        <rect x="720" y="195" width="215" height="50" rx="10"/><text x="828" y="217">3 IR-Sensoren</text><text x="828" y="235" class="s">vor jeder Düse</text>
-        <rect x="720" y="275" width="215" height="50" rx="10"/><text x="828" y="297">3 Lichtringe</text><text x="828" y="315" class="s">um die Düsen</text>
-        <rect x="720" y="355" width="215" height="50" rx="10"/><text x="828" y="377">3 Türsensoren</text><text x="828" y="395" class="s">Pumpe stoppt bei offener Tür</text></g>
-      <g class="bx app"><rect x="370" y="70" width="170" height="60" rx="30"/><text x="455" y="96">App (Handy)</text><text x="455" y="116" class="s">Füllstand, Menge, Bestellen</text></g>
-      <g class="bx mech"><rect x="300" y="370" width="300" height="80" rx="10"/><text x="450" y="398">Weg des Produkts pro Fach</text><text x="450" y="422" class="s">Beutel → Kupplung → Schlauch → Pumpe → Düse</text></g>
-    </svg>
-    <p class="note2">Im 3D-Modell: „Durchsichtig“ drücken, dann sieht man die Kabel im Kanal hinter den Fächern. Rot = Strom, Blau = Signale.</p>
-    <h3>Vergleich mit Modell 1</h3>
-    <div class="tw"><table class="bom wrap">
-      <thead><tr><th>Punkt</th><th>Modell 1 (JAAN, Design D)</th><th>Modell 2 (Entwurf Julika)</th></tr></thead>
-      <tbody>
-        <tr><td>Größe</td><td>26 × 18 × 9 cm</td><td>29 × 27,6 × 10 cm mit Ablage</td></tr>
-        <tr><td>Gewicht voll</td><td>ca. 1,8 kg</td><td>ca. 3,6 kg (Spiegel, Ablage, Alu-Wände)</td></tr>
-        <tr><td>Nachfüllen</td><td>feste Kapsel 100 ml, ca. 1,10 € leer</td><td>weicher Beutel 100 ml, ca. 0,10 bis 0,40 € leer</td></tr>
-        <tr><td>Antrieb</td><td>Teleskop-Spindel (Sonderanfertigung, rot)</td><td>Schlauchpumpe (fertig zu kaufen)</td></tr>
-        <tr><td>Füllstand</td><td>im Fenster sichtbar</td><td>nur App und Licht (Spiegel davor)</td></tr>
-        <tr><td>Öffnen</td><td>eine Klappe, Push-to-open</td><td>drei Türen, Griffmulde oben</td></tr>
-        <tr><td>Zusatznutzen</td><td>Kabelaufroller</td><td>Ablage und Spiegel</td></tr>
-        <tr><td>Oberfläche</td><td>alles matt</td><td>Spiegel glänzt (Teamregel „matt“), matte Tür als Alternative</td></tr>
-        <tr><td>Montage</td><td>kleben oder schrauben</td><td>schrauben (schwerer, Ablage)</td></tr>
-      </tbody>
-    </table></div>
-    <h3>Machbarkeit von Modell 2</h3>
-    <div class="tw"><table class="bom wrap">
-      <thead><tr><th></th><th>Teil</th><th>Einschätzung</th></tr></thead>
-      <tbody>
-        <tr><td><span class="amp g"></span></td><td>Schlauchpumpe</td><td>Fertige 12-V-Pumpen gibt es ab etwa 400 Rupien (rund 4 bis 5 €) im Handel. Das Produkt berührt nur den Schlauch. Damit fällt das größte Risiko von Modell 1 weg, die Teleskop-Spindel.</td></tr>
-        <tr><td><span class="amp g"></span></td><td>Beutel mit Ausguss</td><td>Gibt es fertig in 100 ml, etwa 0,05 bis 0,40 $ je Stück je nach Folie, Druck und Menge. Für Kosmetik braucht es eine Sperrschicht (Alu), damit nichts austrocknet.</td></tr>
-        <tr><td><span class="amp y"></span></td><td>Kupplung ohne Tropfen</td><td>Das Ventil muss beim Herausziehen sofort schließen. Prinzip wie bei Bag-in-Box, aber im Prototyp testen.</td></tr>
-        <tr><td><span class="amp y"></span></td><td>Kühlung von der Seite</td><td>Das mittlere Fach wird nur über die Alu-Wände gekühlt, also langsamer. Zwei Kühler brauchen mehr Strom (etwa 10 bis 12 W statt 6 W).</td></tr>
-        <tr><td><span class="amp y"></span></td><td>Spiegel im Bad</td><td>Gekühlte Fächer machen die Türen kühl, der Spiegel beschlägt nach dem Duschen eher. Fingerabdrücke sieht man. Und: Er glänzt, das widerspricht „alles matt“.</td></tr>
-        <tr><td><span class="amp y"></span></td><td>Gewicht und Ablage</td><td>Voll etwa 3,6 kg plus was auf der Ablage steht. Nur mit Schrauben, Kleben reicht nicht.</td></tr>
-        <tr><td><span class="amp y"></span></td><td>Füllstand</td><td>Man sieht den Beutel nicht. Die App rechnet ihn aus den Portionen aus; ein kleines Sichtfenster in der Tür wäre möglich.</td></tr>
-      </tbody>
-    </table></div>
-    <h3>Kosten im Vergleich (Schätzung pro Gerät in Serie)</h3>
-    <ul class="list">
-      <li><b>Günstiger:</b> 3 Schlauchpumpen statt 3 Motoren mit Teleskop-Spindel, etwa 9 € statt 16,50 €. Kein Kabelaufroller, etwa −4 €.</li>
-      <li><b>Teurer:</b> 3 Spiegel und 3 Türen mit Scharnieren und Stützen, etwa +9 €. Ablage aus Eiche, etwa +5 €. Zweiter Kühler mit Lüfter, etwa +6 €. Größeres Gehäuse und Alu-Wände, etwa +6 €.</li>
-      <li><b>Unterm Strich:</b> das Gerät etwa 15 € teurer in der Herstellung (−11,50 €, +26 €), dafür das Nachfüllen günstiger: Ein Beutel kostet leer etwa 1 € weniger als eine Kapsel. Mit der Routine (Toner etwa alle 7 Wochen, Cleanser alle 9 Wochen, Creme alle 4 Monate) sind das rund 16 Nachfüllungen im Jahr, also etwa 16 € Ersparnis pro Jahr. Nach einem Jahr hat sich der höhere Gerätepreis ungefähr ausgeglichen.</li>
-      <li><b>Mischen geht auch:</b> Die Beutel mit Schlauchpumpe könnte man auch in Modell 1 einbauen. Dann bleibt das flache, matte Gerät, und die Teleskop-Spindel fällt weg.</li>
-    </ul>
-    <p class="note2">Preise abgerufen am 22.10.2026: <a href="https://robu.in/product/kamoer-12v-0-25a-5w-10ml-min-kxf-dc-s04-peristaltic-pump" target="_blank" rel="noopener">Kamoer 12-V-Schlauchpumpe (Robu.in)</a> · <a href="https://www.vivopak.com.au/shop/page/2/" target="_blank" rel="noopener">100-ml-Beutel mit Ausguss (Vivopak)</a> · <a href="https://www.globalsources.com/category/spout-pouches-for-sale-price_29990/" target="_blank" rel="noopener">Beutel mit Ausguss, Großhandel (Global Sources)</a>. Alle anderen Werte sind Schätzungen, im Prototyp prüfen.</p>
-  </section>
-
-  <div class="note">Preise abgerufen am 20.10.2026, Momentaufnahmen aus Online-Shops und Ratgebern, für echte Zahlen Angebote einholen. Quellen:
-    <a href="https://www.mouser.co.za/ProductDetail/356-ESP32C3WROOM02H4" target="_blank" rel="noopener">ESP32-C3 (Mouser)</a> ·
-    <a href="https://www.ebay.de/itm/404571806812" target="_blank" rel="noopener">15-mm-Schrittmotor (eBay)</a> ·
-    <a href="https://www.fruugo.fi/15mm-2%25E2%2580%2590phase-4%25E2%2580%2590wire-stepper-motor-with-linear-screw-shaft-and-13-teeth-gear-for-diy-robotics/p-404199539-857842741" target="_blank" rel="noopener">Schrittmotor (Fruugo)</a> ·
-    <a href="https://cn.element14.com/en-CN/trinamic/tmc2209-la-t/-qfn-28/dp/3131535" target="_blank" rel="noopener">TMC2209 (element14)</a> ·
-    <a href="https://nl.rs-online.com/web/p/proximity-sensor-ics/1226795" target="_blank" rel="noopener">VCNL4040 (RS)</a> ·
-    <a href="https://www.mouser.fi/c/thermal-management/thermoelectric-peltier-modules/?m=Mikroe" target="_blank" rel="noopener">Peltier (Mouser)</a> ·
-    <a href="https://www.ebay.de/b/Steckernetzteil-12V-2A/181924/bn_7005470108" target="_blank" rel="noopener">Steckernetzteil (eBay)</a> ·
-    <a href="https://www.ebay.de/b/Push-Open-in-Mobelbeschlage-Scharniere/179690/bn_7004821136" target="_blank" rel="noopener">Push-Latch (eBay)</a> ·
-    <a href="https://rfid.it/en/iq-labels/5320-ntag213-nfc-sticker-29-mm-for-fast-and-secure-communication.html" target="_blank" rel="noopener">NFC-Chip (rfid.it)</a> ·
-    <a href="https://rjcmold.com/news/injection-mold-tooling-cost-calculator/" target="_blank" rel="noopener">Spritzgussformen (RJC Mold)</a> ·
-    <a href="https://www.teamrapidtooling.com/injection-molding-cost-1000-10000-parts-a-680.html" target="_blank" rel="noopener">Kosten pro Spritzgussteil (Team Rapid)</a> ·
-    <a href="https://smartbuy.alibaba.com/buyingguides/face-cream-private-label" target="_blank" rel="noopener">Lohnhersteller Creme (Alibaba-Ratgeber)</a>.
-    Mit KI zusammengestellt.</div>
+<!-- Controls the script still expects; they are not shown -->
+<div id="legacy">
+  <select id="styleSel"></select><select id="winSel"></select><select id="detailSel"></select><select id="finishSel"></select><select id="logoSel"></select><select id="placeSel"></select>
+  <div id="frontRow"></div><div id="stationRow"></div><div id="capRow"></div><div id="inkRow"></div>
+  <input type="range" id="lift" min="-10" max="10" step="1" value="0"><span id="liftTxt"></span>
+  <input type="range" id="socket" min="0" max="60" step="1" value="18"><span id="socketTxt"></span><div id="cableTxt"></div>
 </div>
 
 <script type="module">
@@ -513,10 +152,116 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
-await Promise.all(['500 100px "Cormorant Garamond"', 'italic 500 100px "Cormorant Garamond"', '300 100px Jost',
-  '400 100px Jost', '400 100px "Bodoni Moda"', '400 100px Italiana'].map(f => document.fonts.load(f).catch(() => {})));
+// ---------- Language (German is the default, ?lang=en opens English) ----------
+const TX = {
+  de: {
+    htmlTitle: 'JAAN 3D-Modell', sub: 'Wandspender für Gesichtspflege, 3D-Entwurf. Technik und Maße sind Konzept und werden im Prototyp geprüft. Preise sind geplant.',
+    collapse: 'einklappen', expand: 'ausklappen', lblModel: 'Modell',
+    modelHint: 'JAAN 3 hat 3 Plätze und kostet etwa 199 €. JAAN 5 hat 5 Plätze und kostet etwa 249 €. Beide kommen mit 3 gefüllten Starter-Kapseln.',
+    sumDesign: 'Farben', lblBody: 'Gehäuse', lblAccent: 'Akzent', lblMetal: 'Metall',
+    sumRoom: 'Ansicht', lblRoom: 'Bad', lblZoom: 'Zoom', lblView: 'Ansicht', zoomOut: 'Rauszoomen', zoomIn: 'Reinzoomen', zoom: 'Zoom',
+    viewRoom: 'Durchs Bad laufen', viewNear: 'Gerät im Bad', viewStudio: 'Nur Gerät',
+    sumTry: 'Ausprobieren', lblFlap: 'Klappe', openFlap: 'Klappe öffnen', closeFlap: 'Klappe schließen', lblSwap: 'Kapsel tauschen', lblDisp: 'Ausgeben',
+    doseHint: 'Menge pro Ausgabe (in der App einstellbar, Beispielwerte)',
+    lblBuild: 'Aufbau', explode: 'Explosionsansicht', weight: 'Gewicht', sizeCmp: 'Größenvergleich', xray: 'Durchsichtig', lblDots: 'Teile', dotsBtn: 'Punkte zeigen',
+    sumParts: 'Teile einzeln ansehen',
+    walkHint: 'Laufen: ins Bild klicken, dann lenkt die Maus deinen Blick. W A S D = gehen, Leertaste = hoch, Shift = runter, Strg = schneller, Esc = Maus loslassen.\nGerät im Bad / Nur Gerät: ziehen = drehen, scrollen = zoomen.\nAuf ein Teil oder einen Punkt tippen zeigt, was es macht und woraus es ist.',
+    padUp: 'hoch', padDown: 'runter', close: 'Schließen', prev: 'Vorheriges Teil', next: 'Nächstes Teil',
+    kFunction: 'Funktion', kMaterial: 'Material', infoOpen: 'Klappe öffnen, um es zu sehen', iso: 'Nur dieses Teil', isoAll: 'Ganzes Gerät',
+    fine: 'Konzept. Details werden im Prototyp geprüft.',
+    foot: '3D-Entwurf, überarbeitet am 26.12.2026. Maße geschätzt. Oberflächen: Poly Haven (CC0).',
+    loadErr: 'Modell konnte nicht geladen werden', swapTitle: n => `Kapsel ${n} tauschen`,
+    dims: (w, h, D, ml, d, ch) => `Modell: ca. ${w} × ${h} × ${D} cm (Maße geschätzt). Kapsel: ${ml} ml, Ø ${d} cm, ${ch} cm hoch, ein glatter Zylinder. Zum Vergleich: ein A4-Blatt ist 29,7 × 21 cm.`,
+    weightNote: (e, f, caps) => `Leer ca. ${e} kg, mit vollen Kapseln (${caps}) ca. ${f} kg. Grobe Schätzung aus Größe und typischen Bauteilen, wird im Prototyp gewogen.`,
+    wParts: ['Gehäuse und Klappe (Kunststoff, 2,5 mm Wand)', 'Wandplatte (Edelstahl)', 'Kühlung (Aluplatte, Kühlrippen, Peltier, Lüfter)', 'Antrieb (Motor, Spindel)', 'Düsen', 'Kabelaufroller mit Kabel', 'Platine, Sensoren, LEDs', 'Fenster, Magnete, Schrauben, Dichtungen'],
+    plate1: 'Nur mit original JAAN-Kapseln verwenden', plate2: 'Entwurf', phone: 'Smartphone 15 cm', soap: 'Seifenspender 300 ml', sizeThis: 'JAAN',
+    plug: ml => `${ml} cm`, plugOff: 'aus',
+    rooms: { spa: 'Spa: Naturstein und Eiche', tiles: 'Klassisch: weiße Fliesen, Schachbrettboden', terrazzo: 'Verspielt: Terrazzo Rosé', hotel: 'Hotel: Dunkelgrün und Nussbaum', concrete: 'Loft: Beton und Schwarz' },
+    colors: { 'Off-White': 'Off-White', 'Rosé': 'Rosé', 'Sand': 'Sand', 'Salbei': 'Salbei', 'Graphit': 'Graphit', 'Rose Clay': 'Rose Clay', 'Dusty Rose': 'Dusty Rose', 'Champagner': 'Champagner', 'Gold': 'Gold', 'Terrakotta': 'Terrakotta', 'Lavendel': 'Lavendel', 'Messing': 'Messing', 'Roségold': 'Roségold', 'Edelstahl': 'Edelstahl', 'Schwarz matt': 'Schwarz matt' },
+    prod: { Cleanser: 'Cleanser', Toner: 'Toner', Creme: 'Creme', Serum: 'Serum', Extra: 'Extra' },
+    info: {
+      gehaeuse: ['Gehäuse', 'Hält Technik und Kapseln zusammen. Gerade Seitenwände, matte Oberfläche und eine schmale Schattenfuge an der Rückseite: Das Gerät scheint vor der Wand zu schweben. Spritzwasserschutz für das Bad ist als Ziel geplant.', 'Kunststoff (PC/ABS), matt, durchgefärbt (Konzept).'],
+      front: ['Frontklappe', 'Ein kurzer Druck öffnet die Klappe von selbst. Dahinter wechselt man die Kapseln. Nach dem Schließen rastet sie wieder ein.', 'Kunststoff wie das Gehäuse, Druckverschluss unten, Scharniere oben (Konzept).'],
+      fenster: ['Sichtfenster', 'Durch das Fenster sieht man die Kapsel und den Füllstand.', 'Acrylglas (PMMA), leicht getönt (Konzept).'],
+      kapsel: ['Kapsel (100 ml)', 'Jedes Produkt steckt in einer Kapsel, einem glatten Zylinder für etwa 100 ml. Cleanser (100 ml, geplant 9 €) und Toner (100 ml, 12 €) füllen sie ganz. Die Creme-Kapsel (30 ml, 18 €) bekommt einen Einsatz. Eine leere Kapsel kostet geplant 6 €. Die Kapseln lagern gekühlt im Gerät. Wer möchte, befüllt sie mit Pflege einer beliebigen Marke neu. Das Gerät kommt mit 3 gefüllten Starter-Kapseln.', 'Kunststoff (PP oder PETG), Deckel mit Kolben, Ventil im Boden (Konzept).'],
+      kolben: ['Kolben', 'Ein Kolben im Deckel schiebt das Produkt nach unten. So kommt keine Luft in die Kapsel, und die Pflege soll lange frisch bleiben (Ziel). Das Ventil im Boden öffnet erst, wenn die Kapsel im Gerät sitzt. Es passen nur JAAN Kapseln.', 'Kolben mit Dichtlippe aus Silikon (Konzept).'],
+      pumpe: ['Antrieb', 'Ein Antriebsmotor schiebt den Kolben Schritt für Schritt nach unten. Die Menge pro Ausgabe wählt man in der App. Im 3D-Modell sitzt der Antrieb über jedem Fach, damit man das Prinzip sieht. In der geplanten Serie arbeitet ein Motor je Gerät.', 'Schrittmotor mit Spindel (Konzept).'],
+      duese: ['Düse', 'Eine Düse pro Kapsel, nichts vermischt sich. Ein Ventil soll Nachtropfen verhindern. Die Düsen lassen sich zum Reinigen abnehmen.', 'Messing oder Edelstahl, Ventil aus Silikon (Konzept).'],
+      sensor: ['Sensor', 'Ein Sensor erkennt die Hand unter der Düse. Hand darunter, Portion kommt. Man berührt nichts. Rot angedeutet ist der Bereich, in dem der Sensor die Hand sieht.', 'Infrarot-Näherungssensor hinter schwarzem Glas.'],
+      licht: ['Lichtleiste', 'Die Lichtleiste leuchtet kurz, wenn ein Produkt kommt, und blinkt leicht, wenn eine Kapsel fast leer ist.', 'LEDs hinter einem matten Streifen in Akzentfarbe.'],
+      logo: ['Logo', 'Die Marke vorne auf der Klappe, erkennbar und dezent.', 'Lasergravur oder Siebdruck (Konzept).'],
+      kuehlung: ['Kühlung', 'Ein Kühlelement hinter den Kapseln hält die Pflege kühl. Kühle Pflege fühlt sich frisch an und soll länger halten (Ziel). Die Lüftungsschlitze sitzen in der Schattenfuge an der Rückseite.', 'Peltier-Element mit Kühlkörper und kleinem, leisem Lüfter (Konzept).'],
+      technik: ['Steuerung', 'Die Platine steuert Motor, Sensoren, Licht und Kühlung und spricht über Bluetooth mit der App. In der App wählt man die Menge pro Ausgabe und sieht den Füllstand.', 'Platine mit Mikrocontroller und Bluetooth.'],
+      kabel: ['Kabelaufroller', 'Das Kabel ist im Gerät aufgerollt, wie bei einem Staubsauger, und tritt unten aus.', 'Federrolle aus Kunststoff, Schleifring, Rundkabel in Gehäusefarbe (Konzept).'],
+      anschluss: ['Elektroanschluss innen', 'Das Kabel führt hinter den Kapseln zur Platine. Unten tritt es durch eine Tülle aus, damit kein Wasser eindringt.', 'Innenleitung mit Silikonmantel, Gummitülle (Konzept).'],
+      halterung: ['Wandhalterung', 'Eine Platte hängt an der Wand, geklebt oder geschraubt. Das Gerät wird eingehängt und lässt sich zum Putzen abnehmen.', 'Edelstahl mit Klebepads (Konzept).'],
+      strom: ['Stromanschluss', 'Wegen der Kühlung braucht das Gerät Strom aus der Steckdose. Das Kabel kommt unten heraus.', 'Netzteil, Kabel in Gehäusefarbe (Konzept).'],
+      gewicht: ['Gewicht und Material', '', ''],
+      scharnier: ['Scharniere und Magnet', 'Die Klappe sitzt oben in Scharnieren. Magnete und ein Druckverschluss halten sie zu. Eine Dichtung soll Spritzwasser draußen halten.', 'Edelstahl, Magnete, Silikondichtung (Konzept).'],
+      innen: ['Kapselstation', 'Hinter der Klappe hat jede Kapsel ein mattes Fach mit Andockschale. Kapsel hineinschieben, bis sie einrastet. Erst dann ist sie angeschlossen.', 'Kunststoff (PP), matt.'],
+    },
+  },
+  en: {
+    htmlTitle: 'JAAN 3D model', sub: 'Wall-mounted dispenser for facial skincare, 3D concept. Technology and dimensions are a concept and will be tested in a prototype. Prices are planned.',
+    collapse: 'collapse', expand: 'expand', lblModel: 'Model',
+    modelHint: 'JAAN 3 has 3 slots and costs about €199. JAAN 5 has 5 slots and costs about €249. Both come with 3 filled starter capsules.',
+    sumDesign: 'Colours', lblBody: 'Body', lblAccent: 'Accent', lblMetal: 'Metal',
+    sumRoom: 'View', lblRoom: 'Room', lblZoom: 'Zoom', lblView: 'View', zoomOut: 'Zoom out', zoomIn: 'Zoom in', zoom: 'Zoom',
+    viewRoom: 'Walk through room', viewNear: 'Device in room', viewStudio: 'Device only',
+    sumTry: 'Try it', lblFlap: 'Flap', openFlap: 'Open flap', closeFlap: 'Close flap', lblSwap: 'Swap capsule', lblDisp: 'Dispense',
+    doseHint: 'Amount per dispense (set in the app, example values)',
+    lblBuild: 'Build', explode: 'Exploded view', weight: 'Weight', sizeCmp: 'Size comparison', xray: 'See-through', lblDots: 'Parts', dotsBtn: 'Show dots',
+    sumParts: 'Look at parts',
+    walkHint: 'Walking: click into the picture, then the mouse turns your view. W A S D = walk, Space = up, Shift = down, Ctrl = faster, Esc = release the mouse.\nDevice in room / Device only: drag = rotate, scroll = zoom.\nTap a part or a dot to see what it does and what it is made of.',
+    padUp: 'up', padDown: 'down', close: 'Close', prev: 'Previous part', next: 'Next part',
+    kFunction: 'Function', kMaterial: 'Material', infoOpen: 'Open the flap to see it', iso: 'Only this part', isoAll: 'Whole device',
+    fine: 'Concept. Details will be tested in a prototype.',
+    foot: '3D concept, revised 26 Dec 2026. Dimensions estimated. Surfaces: Poly Haven (CC0).',
+    loadErr: 'Model could not be loaded', swapTitle: n => `Swap ${n} capsule`,
+    dims: (w, h, D, ml, d, ch) => `Model: approx. ${w} × ${h} × ${D} cm (dimensions estimated). Capsule: ${ml} ml, Ø ${d} cm, ${ch} cm tall, a smooth cylinder. For comparison: an A4 sheet is 29.7 × 21 cm.`,
+    weightNote: (e, f, caps) => `Empty approx. ${e} kg, with full capsules (${caps}) approx. ${f} kg. Rough estimate from size and typical parts, to be weighed in the prototype.`,
+    wParts: ['Body and flap (plastic, 2.5 mm wall)', 'Wall plate (stainless steel)', 'Cooling (aluminium plate, fins, Peltier, fan)', 'Drive (motor, spindle)', 'Nozzles', 'Cable reel with cable', 'Board, sensors, LEDs', 'Windows, magnets, screws, seals'],
+    plate1: 'Use only with original JAAN capsules', plate2: 'Concept', phone: 'Smartphone 15 cm', soap: 'Soap dispenser 300 ml', sizeThis: 'JAAN',
+    plug: ml => `${ml} cm`, plugOff: 'off',
+    rooms: { spa: 'Spa: natural stone and oak', tiles: 'Classic: white tiles, checkered floor', terrazzo: 'Playful: rosé terrazzo', hotel: 'Hotel: dark green and walnut', concrete: 'Loft: concrete and black' },
+    colors: { 'Off-White': 'Off-white', 'Rosé': 'Rosé', 'Sand': 'Sand', 'Salbei': 'Sage', 'Graphit': 'Graphite', 'Rose Clay': 'Rose clay', 'Dusty Rose': 'Dusty rose', 'Champagner': 'Champagne', 'Gold': 'Gold', 'Terrakotta': 'Terracotta', 'Lavendel': 'Lavender', 'Messing': 'Brass', 'Roségold': 'Rose gold', 'Edelstahl': 'Stainless steel', 'Schwarz matt': 'Matte black' },
+    prod: { Cleanser: 'Cleanser', Toner: 'Toner', Creme: 'Cream', Serum: 'Serum', Extra: 'Extra' },
+    info: {
+      gehaeuse: ['Body', 'Holds the technology and the capsules together. Straight side walls, a matte surface and a narrow shadow gap at the back: the device seems to float in front of the wall. Splash protection for the bathroom is a planned goal.', 'Plastic (PC/ABS), matte, through-coloured (concept).'],
+      front: ['Front flap', 'A short press opens the flap by itself. Behind it you change the capsules. After closing, it clicks back into place.', 'Plastic like the body, push latch at the bottom, hinges at the top (concept).'],
+      fenster: ['Window', 'Through the window you see the capsule and its fill level.', 'Acrylic glass (PMMA), slightly tinted (concept).'],
+      kapsel: ['Capsule (100 ml)', 'Each product sits in a capsule, a smooth cylinder for about 100 ml. Cleanser (100 ml, planned €9) and toner (100 ml, €12) fill it completely. The cream capsule (30 ml, €18) gets an insert. An empty capsule costs a planned €6. The capsules are stored cooled in the device. If you like, you can refill them with skincare of any brand. The device comes with 3 filled starter capsules.', 'Plastic (PP or PETG), lid with piston, valve in the base (concept).'],
+      kolben: ['Piston', 'A piston in the lid pushes the product downwards. No air gets into the capsule, and the skincare should stay fresh for a long time (goal). The valve in the base only opens once the capsule sits in the device. Only JAAN capsules fit.', 'Piston with a silicone sealing lip (concept).'],
+      pumpe: ['Drive', 'A drive motor pushes the piston down step by step. You choose the amount per dispense in the app. In the 3D model the drive sits above each slot so you can see the principle. In the planned series, one motor per device does the work.', 'Stepper motor with spindle (concept).'],
+      duese: ['Nozzle', 'One nozzle per capsule, nothing gets mixed. A valve should prevent dripping. The nozzles can be removed for cleaning.', 'Brass or stainless steel, silicone valve (concept).'],
+      sensor: ['Sensor', 'A sensor detects the hand under the nozzle. Hand underneath, the portion comes out. You touch nothing. The red cone shows where the sensor sees the hand.', 'Infrared proximity sensor behind black glass.'],
+      licht: ['Light strip', 'The light strip glows briefly when a product comes out and blinks softly when a capsule is almost empty.', 'LEDs behind a matte strip in the accent colour.'],
+      logo: ['Logo', 'The brand on the front of the flap, recognisable and discreet.', 'Laser engraving or screen print (concept).'],
+      kuehlung: ['Cooling', 'A cooling element behind the capsules keeps the skincare cool. Cool skincare feels fresh and should last longer (goal). The vents sit in the shadow gap at the back.', 'Peltier element with heat sink and a small, quiet fan (concept).'],
+      technik: ['Control board', 'The board controls motor, sensors, light and cooling and talks to the app over Bluetooth. In the app you choose the amount per dispense and see the fill level.', 'Board with microcontroller and Bluetooth.'],
+      kabel: ['Cable reel', 'The cable is wound up inside the device, like on a vacuum cleaner, and leaves at the bottom.', 'Plastic spring reel, slip ring, round cable in the body colour (concept).'],
+      anschluss: ['Internal wiring', 'The cable runs behind the capsules to the board. At the bottom it leaves through a grommet so no water gets in.', 'Inner wire with silicone sheath, rubber grommet (concept).'],
+      halterung: ['Wall mount', 'A plate hangs on the wall, glued or screwed. The device is hooked on and can be taken off for cleaning.', 'Stainless steel with adhesive pads (concept).'],
+      strom: ['Power connection', 'Because of the cooling, the device needs power from a socket. The cable comes out at the bottom.', 'Power supply, cable in the body colour (concept).'],
+      gewicht: ['Weight and material', '', ''],
+      scharnier: ['Hinges and magnet', 'The flap hangs on hinges at the top. Magnets and a push latch keep it closed. A seal should keep splashing water out.', 'Stainless steel, magnets, silicone seal (concept).'],
+      innen: ['Capsule station', 'Behind the flap, each capsule has a matte slot with a docking cup. Push the capsule in until it clicks. Only then is it connected.', 'Plastic (PP), matte.'],
+    },
+  },
+};
+const params0q = new URLSearchParams(location.search);
+let lang = params0q.get('lang') === 'en' ? 'en' : 'de';
+const tx = () => TX[lang];
+const tr = (k, ...a) => { const v = tx()[k]; return typeof v === 'function' ? v(...a) : v; };
+const dn = name => tx().prod[name] || name;
+const cn = name => tx().colors[name] || name;
+const fmtNum = (v, d = 1) => lang === 'de' ? v.toFixed(d).replace('.', ',') : v.toFixed(d);
+const INFO_KEYS = Object.keys(TX.de.info);
+const INFO = Object.fromEntries(INFO_KEYS.map(k => [k, { get t() { return tx().info[k][0]; }, get f() { return tx().info[k][1]; }, get m() { return tx().info[k][2]; } }]));
+const swatchBtns = [];
 
-// ---------- Logos (drawn on a 1200 x 350 canvas) ----------
+// ---------- Logo (drawn on a 1200 x 350 canvas) ----------
+const SERIF = 'Georgia, "Times New Roman", serif', SANS = 'Helvetica, Arial, sans-serif';
 function spaced(ctx, text, cx, baseline, font, track, color, align = 'center') {
   ctx.font = font; ctx.fillStyle = color; ctx.textBaseline = 'alphabetic';
   const ch = [...text], ws = ch.map(c => ctx.measureText(c).width);
@@ -525,61 +270,11 @@ function spaced(ctx, text, cx, baseline, font, track, color, align = 'center') {
   const pos = ch.map((c, i) => { const p = [x, x + ws[i]]; ctx.fillText(c, x, baseline); x += ws[i] + track; return p; });
   return { total, pos };
 }
-function teardrop(ctx, x, top, h, color) {
-  const r = h * 0.36, cy = top + h - r;
-  ctx.beginPath(); ctx.moveTo(x, top);
-  ctx.bezierCurveTo(x + r * 0.25, top + h * 0.3, x + r, cy - r * 0.6, x + r, cy);
-  ctx.arc(x, cy, r, 0, Math.PI);
-  ctx.bezierCurveTo(x - r, cy - r * 0.6, x - r * 0.25, top + h * 0.3, x, top);
-  ctx.fillStyle = color; ctx.fill();
-}
 const LOGOS = [
-  { name:'Klassisch', text:'Elegante Serifenschrift mit weitem Abstand, drei Punkte für die drei Schritte. Ruhig und edel, wie Aesop.',
-    draw(ctx, W, H, ink, acc) {
-      spaced(ctx, 'JAAN', W / 2, 220, '500 170px "Cormorant Garamond"', 70, ink);
+  { name:'Classic', draw(ctx, W, H, ink, acc) {
+      spaced(ctx, 'JAAN', W / 2, 220, `400 170px ${SERIF}`, 70, ink);
       ctx.fillStyle = acc;
       [-34, 0, 34].forEach(dx => { ctx.beginPath(); ctx.arc(W / 2 + dx, 282, 8, 0, Math.PI * 2); ctx.fill(); });
-    } },
-  { name:'Modern', text:'Dünne, klare Schrift mit Rosé-Linie. Wirkt wie ein Tech-Produkt (Dyson, Apple), passt zum Sensor.',
-    draw(ctx, W, H, ink, acc) {
-      spaced(ctx, 'JAAN', W / 2, 225, '300 160px Jost', 90, ink);
-      ctx.fillStyle = acc; ctx.fillRect(W / 2 - 70, 268, 140, 5);
-    } },
-  { name:'Monogramm', text:'Ein J im Kreis als Zeichen, daneben der Name. Das J allein geht auch als App-Icon oder Stempel.',
-    draw(ctx, W, H, ink, acc) {
-      const cx = W / 2 - 230, cy = H / 2;
-      ctx.strokeStyle = acc; ctx.lineWidth = 6;
-      ctx.beginPath(); ctx.arc(cx, cy, 125, 0, Math.PI * 2); ctx.stroke();
-      ctx.font = 'italic 500 220px "Cormorant Garamond"'; ctx.fillStyle = ink; ctx.textAlign = 'center';
-      ctx.fillText('J', cx - 6, cy + 72); ctx.textAlign = 'start';
-      spaced(ctx, 'JAAN', cx + 175, cy + 18, '400 112px Jost', 40, ink, 'left');
-      spaced(ctx, 'COSMETICS', cx + 178, cy + 78, '300 36px Jost', 21, ink, 'left');
-    } },
-  { name:'Vier Initialen', text:'J, A, A, N in vier Feldern: jedes Feld steht für eine Person aus dem Gründerteam. Gute Geschichte für den Pitch.',
-    draw(ctx, W, H, ink, acc) {
-      const s = 300, x = W / 2 - s / 2, y = (H - s) / 2;
-      ctx.strokeStyle = ink; ctx.lineWidth = 4;
-      ctx.beginPath(); ctx.roundRect(x, y, s, s, 26); ctx.stroke();
-      ctx.strokeStyle = acc; ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.moveTo(W / 2, y + 30); ctx.lineTo(W / 2, y + s - 30);
-      ctx.moveTo(x + 30, H / 2); ctx.lineTo(x + s - 30, H / 2); ctx.stroke();
-      ctx.font = '500 112px "Cormorant Garamond"'; ctx.fillStyle = ink; ctx.textAlign = 'center';
-      [['J', -1, -1], ['A', 1, -1], ['A', -1, 1], ['N', 1, 1]].forEach(([c, dx, dy]) =>
-        ctx.fillText(c, W / 2 + dx * 75, H / 2 + dy * 75 + 38));
-      ctx.textAlign = 'start';
-    } },
-  { name:'Tropfen', text:'Klassische Modeschrift mit einem Rosé-Tropfen zwischen den A: zeigt sofort, was das Gerät tut.',
-    draw(ctx, W, H, ink, acc) {
-      const { pos } = spaced(ctx, 'JAAN', W / 2, 270, '400 165px "Bodoni Moda"', 64, ink);
-      teardrop(ctx, (pos[1][1] + pos[2][0]) / 2, 24, 78, acc);
-    } },
-  { name:'Bogen', text:'Der Name unter einem Bogen, wie ein Spiegel im Bad. Weich und verspielt, passt gut zu Rosé.',
-    draw(ctx, W, H, ink, acc) {
-      const cx = W / 2, rx = 300, ry = 120, top = 18, bottom = H - 18;
-      ctx.strokeStyle = acc; ctx.lineWidth = 5;
-      ctx.beginPath(); ctx.moveTo(cx - rx, bottom); ctx.lineTo(cx - rx, top + ry);
-      ctx.ellipse(cx, top + ry, rx, ry, 0, Math.PI, 0); ctx.lineTo(cx + rx, bottom); ctx.stroke();
-      spaced(ctx, 'JAAN', cx, 262, '400 150px Italiana', 62, ink);
     } },
 ];
 function drawLogo(cv, i, ink, acc) {
@@ -593,7 +288,7 @@ function drawLogo(cv, i, ink, acc) {
 // Real surface photos (diffuse, normal, roughness) from Poly Haven, CC0 licence, loaded from their CDN.
 // Walls and floor use ShapeGeometry, whose UVs are in cm, so repeat = 1 / texture size in cm.
 THREE.Cache.enabled = true;
-const PH = 'https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/';
+const PH = '../vendor/tex/';
 const texLoader = new THREE.TextureLoader();
 let pending = 0;
 function tex(url, srgb, rx, ry) {
@@ -1035,58 +730,7 @@ function outlineTube(drawFn, z, radius, mat) {
   return new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, true), 300, radius, 8, true), mat);
 }
 
-// ---------- Parts: what they do and what they are made of ----------
-const INFO = {
-  gehaeuse:  { t:'Gehäuse', f:'Hält alles zusammen und schützt Technik und Kapseln vor Wasser und Dampf im Bad (Spritzwasserschutz IPX4). Gebaut wie ein echtes Spritzgussteil: gerade Seitenwände, kleine Kantenradien (1,5 mm an der Fuge, 3 mm vorne), zwischen Gehäuse und Klappe ein gleichmäßiger Spalt von 0,7 mm. Die Rückseite ist rundum 6 mm kleiner und zurückgesetzt (Schattenfuge): Das Gerät wirft einen schmalen Schatten und scheint vor der Wand zu schweben, die Wandplatte sitzt unsichtbar darin. Alle Oberflächen sind matt, so sieht man kaum Fingerabdrücke und Wasserflecken.',
-               m:'Kunststoff (PC/ABS), durchgefärbt, mit feiner matter Struktur. Premium-Version: Aluminium, matt eloxiert. Innen eine Dichtung aus Silikon.' },
-  front:     { t:'Frontklappe', f:'Push-to-open: Man drückt einmal kurz auf die Klappe, sie gibt 1,5 mm nach, der Verschluss lässt los, und eine kleine Gasfeder hebt sie von selbst langsam nach oben. Man muss sie nicht von Hand ganz aufklappen. Gleichzeitig fahren die Stäbchen hoch (Vorschlag), dann Kapsel raus, neue Kapsel rein, Klappe runterdrücken bis sie einrastet.',
-               m:'Gleicher matter Kunststoff wie das Gehäuse, Push-Latch (Druckverschluss) unten, Gasfeder und Scharniere oben aus Edelstahl.' },
-  fenster:   { t:'Sichtfenster', f:'Man schaut direkt auf die Kapsel und sieht sofort, wie voll sie ist.',
-               m:'Kratzfestes Acrylglas (PMMA), leicht getönt.' },
-  kapsel:    { t:'Kapsel (50 ml)', f:'Eine Kapsel pro Produkt. Airless-Prinzip: Ein Kolben schiebt das Produkt nach unten, es kommt keine Luft rein, dadurch bleibt es länger frisch. Zwei Arten: JAAN Pure (fertig gefüllt) und JAAN Fill (selbst mit der eigenen Pflege befüllen).',
-               m:'Recycelbarer Kunststoff (PP oder PETG), Ventil aus Silikon, Deckel mit Ring in Akzentfarbe.' },
-  duese:     { t:'Düse', f:'Eine Düse pro Kammer, nichts vermischt sich. Gibt eine Portion ab (etwa 0,5 ml), ein Ventil verhindert Nachtropfen. Abnehmbar zum Ausspülen.',
-               m:'Edelstahl mit Silikon-Ventil, Ring in Akzentfarbe.' },
-  sensor:    { t:'Sensor', f:'Ein Infrarot-Sensor erkennt die Hand unter dem Gerät. Hand drunter, Portion kommt, nichts wird angefasst. Günstigere Variante: Taste zum Drücken.',
-               m:'Infrarot-Näherungssensor hinter schwarzem Glas.' },
-  licht:     { t:'Lichtleiste', f:'Vor allem ein Design-Element: Sie ist sonst unauffällig und leuchtet nur, solange gerade Produkt herauskommt, unter genau dieser Düse. Nebenbei blinkt sie leicht, wenn eine Kapsel fast leer ist.',
-               m:'LEDs hinter einem matten Streifen in Akzentfarbe.' },
-  logo:      { t:'Logo', f:'Die Marke vorne auf der Klappe. Erkennbar, aber dezent.', m:'Lasergraviert oder im Siebdruck aufgedruckt.' },
-  kuehlung:  { t:'Kühlung', f:'Ein Kühlelement hinter den Kapseln hält die Pflege bei etwa 12 bis 15 °C. Kühle Pflege fühlt sich frischer an und hält länger.',
-               m:'Peltier-Element mit Aluminium-Kühlkörper und kleinem, leisem Lüfter.' },
-  technik:   { t:'Steuerung', f:'Der kleine Computer im Gerät steuert Sensor, Mini-Pumpen und Licht. Optional mit App: Füllstand ansehen und Kapseln nachbestellen.',
-               m:'Platine mit Mikrocontroller und Bluetooth, eine Mini-Pumpe pro Kammer.' },
-  halterung: { t:'Wandhalterung', f:'Eine Platte wird an die Wand geschraubt oder geklebt (Mietwohnung), das Gerät wird eingehängt und lässt sich zum Putzen abnehmen.',
-               m:'Edelstahl oder Aluminium, Klebepad für glatte Fliesen.' },
-  strom:     { t:'Stromanschluss', f:'Wegen der Kühlung braucht das Gerät Strom aus der Steckdose. Das Kabel kommt unten raus. Ohne Kühlung ginge auch ein Akku mit USB-C.',
-               m:'Netzteil 12 V, Kabel in Gehäusefarbe.' },
-};
-
-Object.assign(INFO, {
-  kapsel:    { t:'Kapsel (100 ml, alle gleich)', f:'Alle Kapseln sind gleich groß: 100 ml, bei Design D etwa 5,2 cm Durchmesser und 7,5 cm hoch. Jede Kapsel ist ein glatter Zylinder: oben ein bündiger, matter Deckel (ab Werk eingepresst, nichts zum Schrauben), unten ein flacher Boden mit eingelassenem Schlitzventil, nichts steht über. Herausnehmen: Klappe antippen, sie öffnet sich, die Stäbchen fahren ganz hoch, und eine Feder hebt die Kapseln 2 mm vom Hohldorn ab. Erst dann ist die Kapsel frei, das Licht darunter leuchtet kurz auf. Vorher ist der Auswurf gesperrt, damit nichts kaputtgeht. Dann auf die Kapsel drücken, sie springt 4,5 cm heraus (Push-Push wie bei einer Speicherkarte) und lässt sich greifen. Einsetzen: hineinschieben, bis es klickt. Das sieht ruhig aus und vereinfacht die Herstellung. Dafür halten sie verschieden lang (zweimal täglich, Standardmenge laut Recherche): Toner (1 ml) etwa 7 Wochen, Cleanser (0,8 ml) etwa 9 Wochen, Creme (0,4 ml, erbsengroß) etwa 4 Monate, Serum (0,3 ml) etwa 5 Monate. Die Menge pro Portion stellt man in der App ein (Bluetooth), die App sagt dann auch, wann welche Kapsel leer wird. Alle Produkte sind etwa so schwer wie Wasser (rund 1 g pro ml); der große Unterschied ist, wie dick sie fließen: Toner wie Wasser, Cleanser und Creme zäh. Eine Kapsel pro Produkt, nur original JAAN-Kapseln passen: eigene Form und ein kleiner Chip, an dem das Gerät Produkt und Füllstand erkennt. Am Gerät muss man nichts tauschen, die Düse bleibt drin. Zwei Arten: JAAN Pure (fertig gefüllt) und JAAN Fill (selbst befüllen). Der Markenname steht auf jeder Kapsel.',
-               m:'Recycelbarer Kunststoff (PP oder PETG), leicht durchsichtig; Deckel und Boden in hellem Warmgrau, matt; im Deckel eine Membran für das Stäbchen, im Boden ein Schlitzventil aus Silikon; Etikett bedruckt.' },
-  kolben: { t:'Kolben (Airless)', f:'Bei voller Kapsel sitzt der Kolben oben unter der Kappe. Die Kappe hat in der Mitte eine Öffnung mit Membran: Dort taucht das Teleskop-Stäbchen ein und schiebt den Kolben nach unten. Er liegt immer direkt auf dem Produkt, deshalb ist keine Luft in der Kapsel: nichts oxidiert, das Produkt bleibt länger frisch und wird bis zum letzten Rest verbraucht. Das Stäbchen drückt nur, es zieht nie: Fährt es hoch, bleibt der Kolben durch die Reibung seiner Dichtlippe genau dort stehen. Die Membran im Deckel schließt sich wieder, und das Ventil unten lässt nur Produkt hinaus, aber keine Luft hinein. Man kann eine Kapsel also herausnehmen, ansehen und wieder einsetzen. Gedrückt wird nur im Gerät: Das Ventil im Boden ist so gebaut, dass Druck allein es nicht öffnet. Erst wenn die Kapsel auf dem kurzen Hohldorn in der Andockschale sitzt, ist sie angeschlossen und das Produkt kann hinaus. Drückt man außerhalb, baut sich nur Druck auf, es kommt nichts heraus. Dazu läuft der Motor nur, wenn die Klappe zu ist und der Chip eine richtige Kapsel meldet. Im Fenster sieht man am Kolben gleich den Füllstand.',
-               m:'Kolben aus PP mit Dichtlippe aus Silikon, Kappe mit Membran für das Stäbchen.' },
-  pumpe: { t:'Antrieb: Teleskop-Stäbchen von oben', f:'Über jedem Fach sitzt ein kleiner Motor mit einer Teleskop-Spindel: vier ineinandergesteckte Rohre, wie bei einer Kamera-Linse. Eingefahren ist sie nur etwa 3 cm lang und passt über die Kapsel, ausgefahren reicht sie gut 9 cm weit bis zum Boden der leeren Kapsel. Sie drückt den Kolben Stück für Stück nach unten, dadurch kommt das Produkt unten durch das Ventil zur Düse, ganz ohne Pumpe. Weil der Motor genau weiß, wie weit er gedreht hat, ist jede Portion gleich groß, auch bei zäher Creme. Drückt man die Klappe auf, merkt ein Sensor das, und alle Stangen fahren von selbst ganz nach oben. Nach dem Schließen fahren sie wieder herunter, bis sie den Kolben spüren.',
-               m:'Kleiner Getriebemotor, Spindel und Rohre aus Edelstahl und Aluminium, Druckteller aus Kunststoff.' },
-  sensor:    { t:'Sensoren', f:'Vor jeder Düse sitzt ein kleiner Infrarot-Sensor statt eines langen Streifens. Hält man die Hand unter eine Düse, kommt genau dieses Produkt. Rot angedeutet: der sonst unsichtbare Bereich, in dem der Sensor die Hand sieht. Falls ein Sensor ausfällt, gibt es zusätzlich kleine Tasten.',
-               m:'Infrarot-Näherungssensoren hinter schwarzem Glas.' },
-  kuehlung: { t:'Kühlung und Lüftungsschlitze', f:'Ein Peltier-Element kühlt die Kapseln. Es schiebt Wärme nach hinten; ein Kupferrohr (Heatpipe) bringt sie nach oben zu Kühlrippen, ein leiser Lüfter bläst sie hinaus. Die Schlitze zeigen zur Wand: Sie sitzen im schmalen Rand rund um die zurückgesetzte Rückseite, also in der Schattenfuge. Hängt das Gerät, sieht man sie nicht. Unten strömt kühle Luft hinein, oben steigt die warme Luft hinter dem Gerät hinaus.',
-               m:'Aluminium (Kühlrippen), Kupfer-Heatpipe, Peltier-Modul aus Keramik, 30-mm-Lüfter.' },
-  kabel: { t:'Kabelaufroller', f:'Wie beim Staubsauger: Das Kabel ist im Gerät aufgerollt. Gerechnet: 1,5 m Kabel mit 3,5 mm Durchmesser (12 V reicht ein dünnes Kabel, weil das Netzteil im Stecker sitzt) brauchen etwa 18 cm³ Platz. Auf einer Rolle mit 1,5 cm Kern und 3,5 cm Breite wird sie voll aufgewickelt etwa 3 cm dick, das Gehäuse darum ist 4,1 × 3,5 × 3,5 cm. Das passt quer unter die Fächer, unsichtbar hinter der Station. Zieht man das Kabel ganz ein, schaut der Stecker unten aus dem Gerät heraus: Er passt nicht hinein und hängt direkt unter dem Kabelauslass. Regler „Steckdose“ ganz nach links: nicht eingesteckt.',
-               m:'Federrolle aus Kunststoff mit Spiralfeder im Kern, Schleifring aus Kupfer, 1,5 m Rundkabel in Gehäusefarbe.' },
-  strom:     { t:'Stromanschluss', f:'Wegen der Kühlung braucht das Gerät Strom aus der Steckdose (Schuko, 230 V, Netzteil im Stecker auf 12 V, 3 A: genug für Kühlung, drei Motoren und Licht). Das Kabel kommt aus dem Aufroller unten rechts, nur so lang wie nötig.',
-               m:'Stecker mit Netzteil, Kabel in Gehäusefarbe.' },
-  halterung: { t:'Wandhalterung', f:'Eine flache Platte kommt an die Wand, das Gerät wird oben eingehängt und unten eingeklickt; zum Putzen kann man es abnehmen. Ohne Bohren: 4 Klebepunkte, zum Beispiel tesa Klebeschrauben (laut Händlern bis 3 kg pro Stück auf Fliesen) oder 3M VHB-Klebeband (Faustregel von 3M: etwa 26 cm² Band pro 0,45 kg Dauerlast, für rund 2 kg also gut 110 cm²). Mit Bohren: 2 Schrauben. Weil das Gerät 9 cm tief ist, zieht es oben etwas von der Wand weg, deshalb 4 Punkte statt 2.',
-               m:'Edelstahlplatte, graue Klebepads auf der Rückseite.' },
-  gewicht:   { t:'Gewicht und Material', f:'', m:'' },
-  scharnier: { t:'Scharniere und Magnetverschluss', f:'Oben sitzen zwei Scharniere mit Gasfeder und Dämpfer: Nach einem kurzen Druck auf die Klappe schwingt sie von selbst langsam bis etwa 170° auf und bleibt dort stehen, so hat man beide Hände frei für den Kapselwechsel. Unten sitzen ein Push-Latch (wie bei grifflosen Küchenschränken) und zwei Magnete, die die Klappe sanft zuziehen. Eine Silikondichtung rundum hält Spritzwasser draußen.',
-               m:'Scharniere und Stift aus Edelstahl, kleine Gasfeder, Dämpfer mit Silikonöl, Push-Latch, Neodym-Magnete, Silikondichtung.' },
-  innen: { t:'Kapselstation', f:'Klappe auf, und man sieht nur die Station: ein mattes Fach pro Kapsel, ohne Beschriftung. Unten in jedem Fach ist eine gefederte Andockschale mit Silikonring und einem kurzen Hohldorn. Kapsel hineinschieben, bis sie einrastet. Nach dem Schließen drückt das Stäbchen sie 2 mm nach unten auf den Dorn, erst dann ist sie angeschlossen. Der Auswurf ist gesperrt, solange ein Stäbchen in der Kapsel steckt. Kabelrolle, Motoren, Kühlung und Platine liegen hinter der Platte.',
-               m:'Kunststoff (PP), matt, warmes Greige; Fächer etwas dunkler, damit die Kapseln gut zu sehen sind. Andockschale mit Silikonring.' },
-  anschluss: { t:'Elektroanschluss innen', f:'Das Kabel kommt aus dem Aufroller. Ein Schleifring (Kupfer) lässt die Rolle drehen, ohne dass sich die Leitung verdreht. Von dort läuft eine dünne Leitung hinter den Kapseln nach oben zur Steuerplatine und steckt dort in einer Buchse. Unten tritt das Kabel durch eine Gummitülle aus, damit kein Wasser hineinkommt.',
-               m:'Schleifring aus Kupfer, Innenleitung mit Silikonmantel, Steckbuchse, Gummitülle.' },
-});
+// ---------- Parts: texts live in TX.*.info above ----------
 // ---------- Device ----------
 // Soft-touch surface: a very fine grain as bump map (the extruded shapes have UVs in cm)
 const grainTex = (() => {
@@ -1123,19 +767,19 @@ const logoMat = new THREE.MeshStandardMaterial({ map:logoTex, transparent:true, 
 
 function numberTex(n) {
   return canvasTex(256, 128, c => {
-    c.font = '400 100px Jost'; c.fillStyle = '#6B6358'; c.textAlign = 'center'; c.fillText(String(n), 128, 100);
+    c.font = '400 100px Arial, sans-serif'; c.fillStyle = '#6B6358'; c.textAlign = 'center'; c.fillText(String(n), 128, 100);
   });
 }
 const numberMats = {};
 const numberMat = n => numberMats[n] ??= new THREE.MeshBasicMaterial({ map:numberTex(n), transparent:true });
 
-const state = { logo:0, body:'Off-White', accent:ACCENTS['Rose Clay'], view:'room', style:'box', n:3, detail:'none',
+const state = { logo:0, body:'Off-White', accent:ACCENTS['Rose Clay'], view:'near', style:'box', n:3, detail:'none',
                 place:'right', lift:0, win:'breit', doses:{}, open:0, openTarget:0, swap:null, hotspots:true, socket:18,
-                explode:0, explodeTarget:0, isolate:null, disp:null, model:'jaan', jMirror:true, jShelf:'Eiche', xray:false, accessories:false, jswap:null };
+                explode:0, explodeTarget:0, isolate:null, disp:null, xray:false };
 const DARK_BODIES = ['Graphit'];
 function refreshLogo() {
   // Design D gets a gold logo like in the ChatGPT picture
-  const auto = state.model === 'julika' ? (state.jShelf === 'Graphit' ? '#F2EDE6' : '#3A3330') : state.style === 'classic' ? '#A8834C' : DARK_BODIES.includes(state.body) ? '#F2EDE6' : '#2B2B2B';
+  const auto = state.style === 'classic' ? '#A8834C' : DARK_BODIES.includes(state.body) ? '#F2EDE6' : '#2B2B2B';
   const ink = !state.logoInk ? auto : state.logoInk === 'accent' ? state.accent : state.logoInk;
   drawLogo(logoCanvas, state.logo, ink, state.accent);
   logoTex.needsUpdate = true;
@@ -1179,14 +823,14 @@ const pill = (p, x, y, w, h) => drawRounded(p, x, y, w, h, Math.min(w, h) / 2);
 function deviceWeight(w, h, n) {
   const shell = Math.round((2 * w * h + 2 * w * D + 2 * h * D) * 0.25 * 1.15);
   const parts = [
-    ['Gehäuse und Klappe (PC/ABS, 2,5 mm Wand)', shell],
-    ['Wandplatte (Edelstahl, 1,5 mm)', Math.round(Math.min(w * 0.62, 20) * Math.min(h * 0.6, 14) * 0.15 * 7.9)],
-    ['Kühlung (Aluplatte, Kühlrippen, Peltier, Lüfter, Heatpipe)', 160 + 15 * n],
-    [`${n} Mikropumpen`, 40 * n], [`${n} Düsen (Edelstahl)`, 10 * n],
-    ['Kabelaufroller mit 1,5 m Kabel', 120], ['Platine, Sensoren, LEDs', 40], ['Fenster, Magnete, Schrauben, Dichtungen', 60],
+    [tx().wParts[0], shell],
+    [tx().wParts[1], Math.round(Math.min(w * 0.62, 20) * Math.min(h * 0.6, 14) * 0.15 * 7.9)],
+    [tx().wParts[2], 160 + 15 * n],
+    [tx().wParts[3], 40 * n], [`${n} × ${tx().wParts[4]}`, 10 * n],
+    [tx().wParts[5], 120], [tx().wParts[6], 40], [tx().wParts[7], 60],
   ];
   const empty = parts.reduce((a, [, g]) => a + g, 0), caps = PRODUCTS[n].reduce((a, p) => a + p[3] * p[4] + 25, 0);
-  return { parts, empty, caps, full:((empty + caps) / 1000).toFixed(1).replace('.', ',') };
+  return { parts, empty, caps, full:fmtNum((empty + caps) / 1000) };
 }
 function tag(obj, part) {
   obj.traverse(o => { o.userData.part = part; });
@@ -1205,8 +849,7 @@ function applyVisibility() {
   device.traverse(o => {
     if (!o.isMesh || o === sensorCone) return;
     const part = o.userData.part;
-    let v = !(studio.visible && (part === 'strom' || part === 'j_strom')) && !(o.userData.studioOnly && !studio.visible) && (part !== 'vergleich' || !!state.sizeRef)
-      && (part !== 'j_zubehoer' || (!!state.accessories && studio.visible)) && (!o.userData.mirror || state.jMirror);
+    let v = !(studio.visible && (part === 'strom')) && !(o.userData.studioOnly && !studio.visible) && (part !== 'vergleich' || !!state.sizeRef);
     if (iso) v = v && (part === iso || (iso === 'front' && inFront.has(o)));
     o.visible = v;
   });
@@ -1225,7 +868,6 @@ function makePlug() {
   return g;
 }
 function buildDevice() {
-  if (state.model === 'julika') return buildJulika();
   disposeGroup(device);
   slots = []; hotspots = []; partMesh = {};
   const n = state.n, sDef = STYLES[state.style], st = sDef['n' + n] ? Object.assign(Object.create(sDef), sDef['n' + n]) : sDef;
@@ -1263,9 +905,9 @@ function buildDevice() {
   back.rotation.y = Math.PI; tag(back, 'gehaeuse');
   const plate = add(new THREE.Mesh(new THREE.PlaneGeometry(9, 2.8), new THREE.MeshStandardMaterial({ map:canvasTex(640, 200, c => {
     c.fillStyle = '#E9E5DF'; c.fillRect(0, 0, 640, 200); c.fillStyle = '#4A4540'; c.textAlign = 'center';
-    c.font = '500 54px "Cormorant Garamond"'; c.fillText('JAAN Cosmetics', 320, 70);
-    c.font = '300 28px Jost'; c.fillText(`Modell J${n}  ·  12 V  3 A  ·  IPX4  ·  ca. ${deviceWeight(w, h, n).full} kg`, 320, 125);
-    c.fillText('Nur mit original JAAN-Kapseln verwenden', 320, 170);
+    c.font = '500 54px Georgia, serif'; c.fillText('JAAN Cosmetics', 320, 70);
+    c.font = '300 28px Arial, sans-serif'; c.fillText(`JAAN ${n}  ·  ${tr('plate2')}`, 320, 125);
+    c.fillText(tr('plate1'), 320, 170);
   }), roughness:0.6 })), 0, h / 2 - 3, -0.03, device);
   plate.rotation.y = Math.PI; plate.userData.own = true; plate.castShadow = false; tag(plate, 'gehaeuse');
 
@@ -1407,9 +1049,9 @@ function buildDevice() {
   }
   tag(socket, 'strom');
   add(new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 0.4, 16), darkMat), rx, rb, 3, device).userData.part = 'kabel';
-  document.getElementById('socketTxt').textContent = plugged ? `${L} cm` : 'aus';
-  document.getElementById('cableTxt').textContent = plugged ? `Kabel draußen ca. ${cableOut} cm, Rest (ca. ${150 - cableOut} cm) bleibt aufgerollt im Gerät (Rolle jetzt ${(2 * coilR).toFixed(1).replace('.', ',')} cm dick).`
-    : `Nicht eingesteckt: Das ganze Kabel (1,5 m) ist eingerollt, die Rolle ist ${(2 * coilR).toFixed(1).replace('.', ',')} cm dick und 3,5 cm breit. Der Stecker hängt direkt unter dem Gerät.`;
+  document.getElementById('socketTxt').textContent = plugged ? tr('plug', L) : tr('plugOff');
+  document.getElementById('cableTxt').textContent = '';
+  //Der Stecker hängt direkt unter dem Gerät.`;
 
   // Front: hinged at the top edge
   pivot = new THREE.Group(); pivot.position.set(0, h / 2 - 0.5, 7.8); pivot.userData.part = 'front'; device.add(pivot);
@@ -1534,7 +1176,7 @@ function buildDevice() {
   });
 
   // Size comparison (button "Größenvergleich"): a smartphone and a 300 ml soap pump bottle next to the device
-  addSizeCompare(w, h, `JAAN ${w} × ${h} cm`);
+  addSizeCompare(w, h, `JAAN ${state.n} · ${w} × ${h} cm`);
 
   // Wiring: from the control board up to every motor, and down behind the bays to every sensor and the light strip
   const harness = new THREE.Group(); device.add(harness);
@@ -1582,7 +1224,7 @@ function buildDevice() {
   hs('innen', station, 0, cY + cH / 2 + 2.4, 7.6, true);
   buildHotspotDots();
 
-  document.getElementById('dims').textContent = `Gerät ca. ${w} × ${h} × ${D} cm. Jede Kapsel ${realMl} ml, Ø ${(2 * r).toFixed(1).replace('.', ',')} cm, ${cH.toFixed(1).replace('.', ',')} cm hoch, ein glatter Zylinder.${w === 26 && h === 18 ? ' Zum Vergleich: so breit und hoch wie ein iPad (24,8 × 17,9 cm), aber 9 cm tief, so tief wie eine Kaffeetasse breit ist.' : ` Zum Vergleich: ein A4-Blatt ist 29,7 × 21 cm.`}`;
+  document.getElementById('dims').textContent = tr('dims', w, h, D, realMl, fmtNum(2 * r), fmtNum(cH));
   buildControls();
   applyXray();
 }
@@ -1594,8 +1236,8 @@ function buildControls() {
   doseBox.innerHTML = '';
   slots.forEach(s => {
     const [, lo, hi] = s.doseCfg, row = document.createElement('div'); row.className = 'row';
-    const fmt = v => `${v.toFixed(2).replace(/0$/, '').replace('.', ',')} ml`;
-    row.innerHTML = `<span class="lbl">${s.name}</span>`;
+    const fmt = v => { const t = v.toFixed(2).replace(/0$/, ''); return `${lang === 'de' ? t.replace('.', ',') : t} ml`; };
+    row.innerHTML = `<span class="lbl">${dn(s.name)}</span>`;
     const minus = document.createElement('button'), plus = document.createElement('button'), val = document.createElement('span');
     minus.textContent = '−'; plus.textContent = '+'; val.className = 'val'; val.style.width = '56px'; val.textContent = fmt(state.doses[s.name]);
     const step = d => { state.doses[s.name] = Math.min(hi, Math.max(lo, Math.round((state.doses[s.name] + d) * 100) / 100)); val.textContent = fmt(state.doses[s.name]); };
@@ -1606,8 +1248,8 @@ function buildControls() {
   const dRow = document.getElementById('dispRow'), sRow = document.getElementById('swapRow');
   [dRow, sRow].forEach(row => row.querySelectorAll('button').forEach(b => b.remove()));
   slots.forEach((s, i) => {
-    const b = document.createElement('button'); b.textContent = `${i + 1} ${s.name}`; b.onclick = () => dispense(s); dRow.appendChild(b);
-    const c = document.createElement('button'); c.textContent = `${i + 1}`; c.title = `${state.model === 'julika' ? 'Beutel' : 'Kapsel'} ${s.name} tauschen`; c.onclick = () => state.model === 'julika' ? swapPouch(s) : swapCapsule(s); sRow.appendChild(c);
+    const b = document.createElement('button'); b.textContent = `${i + 1} ${dn(s.name)}`; b.onclick = () => dispense(s); dRow.appendChild(b);
+    const c = document.createElement('button'); c.textContent = `${i + 1}`; c.title = tr('swapTitle', dn(s.name)); c.onclick = () => swapCapsule(s); sRow.appendChild(c);
   });
   applyVisibility();
   markFocus();
@@ -1618,13 +1260,12 @@ function labelTex(name, ml) {
   return canvasTex(512, 128, c => {
     c.fillStyle = 'rgba(255,255,255,0.88)'; c.fillRect(0, 18, 512, 92);
     c.fillStyle = '#2B2B2B'; c.textAlign = 'center';
-    c.font = '500 46px "Cormorant Garamond"'; c.fillText('J A A N', 256, 66);
-    c.font = '300 22px Jost'; c.fillText(`${name.toUpperCase()}  ·  ${ml} ml`, 256, 98);
+    c.font = '500 46px Georgia, serif'; c.fillText('J A A N', 256, 66);
+    c.font = '300 22px Arial, sans-serif'; c.fillText(`${dn(name).toUpperCase()}  ·  ${name === 'Creme' ? 30 : ml} ml`, 256, 98);
   });
 }
 // Telescopic rod: the four tubes share the extension; rod.out = 0 pulls it fully up (for a capsule swap)
 function placeRod(slot) {
-  if (slot.pouch) return;
   if (!slot.carried) slot.cap.position.y = 0.2 * (1 - slot.rod.out); // spring lifts the capsule off the pin when the rod is up
   const rod = slot.rod, tip = slot.piston.position.y + 0.25 + slot.cap.position.y;
   const ext = Math.max(0, rod.top - tip) * rod.out;
@@ -1633,7 +1274,6 @@ function placeRod(slot) {
 }
 function setFill(slot, f) {
   slot.fill = Math.min(1, Math.max(0.04, f));
-  if (slot.pouch) { slot.pouch.scale.set(0.9 + 0.1 * slot.fill, 1, 0.22 + 0.78 * slot.fill); return; } // a pouch gets flatter
   slot.liquid.scale.y = slot.fill;
   slot.liquid.position.y = slot.base + slot.innerH * slot.fill / 2;
   slot.piston.position.y = slot.base + slot.innerH * slot.fill + 0.25; // pushed down by the rod from above
@@ -1662,7 +1302,7 @@ const strandGeo = new THREE.CapsuleGeometry(0.42, 1, 6, 16);
 const tmpV = new THREE.Vector3();
 
 function dispense(slot) {
-  if (state.disp || state.explode > 0.01 || state.jswap) return;
+  if (state.disp || state.explode > 0.01) return;
   const nozzle = device.localToWorld(new THREE.Vector3(slot.x, slot.tip, slot.capZ));
   sensorCone.position.set(slot.x, slot.bottom - 6, slot.sensorZ ?? 6.9);
   hand.position.set(nozzle.x, nozzle.y - 12, nozzle.z + 6);
@@ -1740,7 +1380,7 @@ function updateDispense(dt) {
 }
 
 // ---------- Realistic hand (WebXR generic hand, MIT licence) with bendable fingers ----------
-const HAND_URL = 'https://cdn.jsdelivr.net/npm/@webxr-input-profiles/assets@1.0.19/dist/profiles/generic-hand/right.glb';
+const HAND_URL = '../vendor/hand/right.glb';
 const HAND_S = 95; // model is in metres; 95 makes the hand about 19 cm long
 const handSkin = new THREE.MeshPhysicalMaterial({ color:'#DDB096', roughness:0.6, sheen:0.6, sheenRoughness:0.6, sheenColor:new THREE.Color('#FFD5C2') });
 const FINGERS = {
@@ -1922,359 +1562,12 @@ function updateSwap(dt) {
   return true;
 }
 
-// ---------- Model 2: Julika's design (sketch 20.10.2026) ----------
-// Tall instead of wide: a shelf on top, three tall compartments side by side, each with its own mirror door that tilts
-// forward on a hinge at the bottom, with a finger grip at the top. Inside, a soft refill pouch per compartment, held by
-// two curved clips; its spout plugs into a coupling in an inner shelf. Below that shelf a small hose pump moves the
-// product down to the nozzle. Cooling sits in both side walls; the walls between the compartments are aluminium.
-const JUL = { w:29, h:25, d:10, side:2.6, wall:0.5, part:0.4, rear:3.2, doorOpen:1.0, shelf:{ w:36, t:1.8, d:13, gap:0.8 },
-              pouch:{ w:5.4, h:11.4, neck:1.2 } };
-const mirrorMat = new THREE.MeshStandardMaterial({ color:'#DDE3E6', metalness:0.8, roughness:0.12, envMapIntensity:1.3 });
-const anodMat = new THREE.MeshStandardMaterial({ color:'#BFC3C6', metalness:0.7, roughness:0.55 }); // matte anodised aluminium
-const hoseMat = new THREE.MeshStandardMaterial({ color:'#EEE9E1', roughness:0.6, transparent:true, opacity:0.92 });
-const smokeMat = new THREE.MeshStandardMaterial({ color:'#8F887F', transparent:true, opacity:0.3, roughness:0.7, depthWrite:false });
-const powerWireMat = new THREE.MeshStandardMaterial({ color:'#A4473A', roughness:0.8 });
-const dataWireMat = new THREE.MeshStandardMaterial({ color:'#55707F', roughness:0.8 });
-const SHELVES = { 'Eiche':'#B98D62', 'Wie Gehäuse':'#F2EDE6', 'Travertin':'#E3D6C3', 'Graphit':'#2F2E2D' };
-const shelfMatCache = {};
-function shelfMat(name) {
-  if (name === 'Wie Gehäuse') return bodyMat;
-  return shelfMatCache[name] ??= name === 'Eiche' ? pbr('oak_veneer_01', JUL.shelf.w / 183, JUL.shelf.d / 183)
-    : name === 'Travertin' ? pbr('marble_01', JUL.shelf.w / 150, JUL.shelf.d / 150, { color:'#EADFCF' })
-    : new THREE.MeshStandardMaterial({ color:SHELVES[name], roughness:0.9 });
-}
-let jDoors = [];
-
-// The refill pouch: a soft, pillow-shaped bag that narrows at the bottom into a funnel and a spout (as in the sketch).
-// Drawn as an outline and extruded with a deep rounded edge. When it empties, it gets flatter (scale z).
-function pouchGeo() {
-  const { w:pw, h:ph, neck } = JUL.pouch, s = new THREE.Shape(), b = -ph / 2, t = ph / 2;
-  s.moveTo(-neck / 2, b);
-  s.quadraticCurveTo(-neck / 2 - 0.3, b + 2.2, -pw / 2, b + 3.6);
-  s.quadraticCurveTo(-pw / 2 + 0.35, 0.8, -pw / 2, t - 0.9);
-  s.quadraticCurveTo(-pw / 2, t, -pw / 2 + 0.9, t);
-  s.lineTo(pw / 2 - 0.9, t);
-  s.quadraticCurveTo(pw / 2, t, pw / 2, t - 0.9);
-  s.quadraticCurveTo(pw / 2 - 0.35, 0.8, pw / 2, b + 3.6);
-  s.quadraticCurveTo(neck / 2 + 0.3, b + 2.2, neck / 2, b);
-  s.lineTo(-neck / 2, b);
-  const g = new THREE.ExtrudeGeometry(s, { depth:0.3, bevelEnabled:true, bevelThickness:1.05, bevelSize:0.4, bevelSegments:8, curveSegments:24 });
-  g.translate(0, 0, -0.15);
-  return g;
-}
-function pouchMesh(color, name, withLabel = true) {
-  const g = new THREE.Group();
-  const foil = new THREE.MeshStandardMaterial({ color:new THREE.Color(color).lerp(new THREE.Color('#FFFFFF'), 0.35), roughness:0.55 });
-  const body = add(new THREE.Mesh(pouchGeo(), foil), 0, 0, 0, g); body.userData.own = true;
-  // heat seal along the top with a hanging hole
-  add(new THREE.Mesh(new RoundedBoxGeometry(JUL.pouch.w - 0.4, 0.8, 0.14, 2, 0.05), foil), 0, JUL.pouch.h / 2 + 0.55, 0, body);
-  const holeM = add(new THREE.Mesh(new THREE.CircleGeometry(0.2, 16), gapMat), 0, JUL.pouch.h / 2 + 0.55, 0.08, body); holeM.castShadow = false;
-  if (withLabel) {
-    const label = add(new THREE.Mesh(new THREE.PlaneGeometry(4.2, 1.05), new THREE.MeshStandardMaterial({ map:labelTex(name, 100), transparent:true, roughness:0.6 })),
-      0, 1.2, 1.24, body);
-    label.userData.own = true; label.castShadow = false;
-  }
-  // spout: a stiff plastic neck with a flange; it plugs into the coupling in the inner shelf
-  add(new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 1.3, 24), capMat), 0, -JUL.pouch.h / 2 - 0.55, 0, g);
-  add(new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.85, 0.16, 32), capMat), 0, -JUL.pouch.h / 2 - 0.15, 0, g);
-  return { g, body };
-}
-
-function buildJulika() {
-  disposeGroup(device);
-  slots = []; hotspots = []; partMesh = {}; jDoors = []; pivot = null;
-  const { w, h, d:Dj, side, wall, rear } = JUL, SH = JUL.shelf;
-  const DW = w - 2 * wall - 2 * side;                  // width of the door area
-  const cw = (DW - 2 * JUL.part) / 3;                  // inside width of one compartment
-  const xs = [0, 1, 2].map(i => -DW / 2 + cw / 2 + i * (cw + JUL.part));
-  const top = h / 2 - wall, bot = -h / 2 + wall;
-  const sY = -h / 2 + 7;                               // inner shelf: pouch above, pump below
-  const zp = rear + 3, zN = Dj - 3.5, zS = Dj - 1.4;   // pouch centre, nozzle, sensor
-  const pouchY = sY + 0.15 + 1.25 + JUL.pouch.h / 2;   // spout sits in the coupling
-  dims = { w, h };
-
-  // Body: walls all round, front frame with one opening for the three doors, recessed back (shadow gap) like model 1
-  const body = new THREE.Group(); device.add(body);
-  const ring = drawRounded(new THREE.Shape(), 0, 0, w - 0.3, h - 0.3, 1.5);
-  ring.holes.push(drawRounded(new THREE.Path(), 0, 0, w - 2 * wall + 0.3, h - 2 * wall + 0.3, 1.0));
-  add(new THREE.Mesh(new THREE.ExtrudeGeometry(ring, { depth:Dj - 0.3, bevelEnabled:true, bevelThickness:0.15, bevelSize:0.15, bevelSegments:4, curveSegments:40 }), bodyMat), 0, 0, 0.15, body);
-  const frame = drawRounded(new THREE.Shape(), 0, 0, w - 2 * wall + 0.1, h - 2 * wall + 0.1, 1.0);
-  frame.holes.push(drawRounded(new THREE.Path(), 0, 0, DW + 0.2, top - bot - 0.0, 0.25));
-  add(new THREE.Mesh(new THREE.ExtrudeGeometry(frame, { depth:0.5, bevelEnabled:false, curveSegments:32 }), bodyMat), 0, 0, Dj - 0.52, body);
-  const plinth = drawRounded(new THREE.Shape(), 0, 0, w - 1.4, h - 1.4, 1.2);
-  plinth.holes.push(drawRounded(new THREE.Path(), 0, 0, w - 2.8, h - 2.8, 1.0));
-  add(new THREE.Mesh(new THREE.ExtrudeGeometry(plinth, { depth:0.4, bevelEnabled:true, bevelThickness:0.1, bevelSize:0.1, bevelSegments:2, curveSegments:32 }), bodyMat), 0, 0, -0.5, body);
-  const back = add(new THREE.Mesh(new THREE.ShapeGeometry(drawRounded(new THREE.Shape(), 0, 0, w - 0.6, h - 0.6, 1.4), 32), bodyMat), 0, 0, -0.01, body);
-  back.rotation.y = Math.PI;
-  const plate = add(new THREE.Mesh(new THREE.PlaneGeometry(9, 2.8), new THREE.MeshStandardMaterial({ map:canvasTex(640, 200, c => {
-    c.fillStyle = '#E9E5DF'; c.fillRect(0, 0, 640, 200); c.fillStyle = '#4A4540'; c.textAlign = 'center';
-    c.font = '500 54px "Cormorant Garamond"'; c.fillText('JAAN Cosmetics', 320, 70);
-    c.font = '300 28px Jost'; c.fillText(`Modell 2 (Entwurf Julika)  ·  12 V  3 A  ·  IPX4  ·  ca. ${julikaWeight().full} kg`, 320, 125);
-    c.fillText('Ablage höchstens 1 kg belasten', 320, 170);
-  }), roughness:0.6 })), 0, h / 2 - 4, -0.03, body);
-  plate.rotation.y = Math.PI; plate.userData.own = true; plate.castShadow = false;
-  // Dark lines in the gaps between the doors, so you never look into the bright inside
-  [-DW / 2 - 0.05, xs[0] + cw / 2 + JUL.part / 2, xs[1] + cw / 2 + JUL.part / 2, DW / 2 + 0.05].forEach(x =>
-    add(new THREE.Mesh(new THREE.BoxGeometry(0.3, top - bot, 0.05), gapMat), x, 0, Dj - 0.86, body).castShadow = false);
-  add(new THREE.Mesh(new THREE.BoxGeometry(DW + 0.2, 0.3, 0.05), gapMat), 0, top - 0.02, Dj - 0.86, body).castShadow = false;
-  tag(body, 'j_gehaeuse');
-
-  // Inside: back wall of the compartments, inner shelf with one coupling each, smoked cover over the pump room
-  const inner = new THREE.Group(); device.add(inner);
-  const depthIn = Dj - 0.8 - rear;
-  add(new THREE.Mesh(new THREE.BoxGeometry(DW, top - bot, 0.2), stationMat), 0, 0, rear - 0.1, inner);
-  add(new THREE.Mesh(new THREE.BoxGeometry(DW, 0.3, depthIn), stationMat), 0, sY, rear + depthIn / 2, inner);
-  add(new THREE.Mesh(new THREE.BoxGeometry(DW, 0.2, depthIn), stationMat), 0, top - 0.1, rear + depthIn / 2, inner);
-  add(new THREE.Mesh(new THREE.BoxGeometry(DW, sY - bot - 0.15, 0.12), smokeMat), 0, (bot + sY) / 2, Dj - 1.05, inner).castShadow = false;
-  xs.forEach(x => {
-    // Quick coupling: the spout clicks in, a silicone ring seals it, a valve inside opens only with the pouch in place
-    add(new THREE.Mesh(new RoundedCylinder(1.05, 0.3, 0.08), dockMat), x, sY + 0.3, zp, inner);
-    add(new THREE.Mesh(new THREE.TorusGeometry(0.62, 0.07, 8, 32), sealMat), x, sY + 0.47, zp, inner).rotation.x = Math.PI / 2;
-  });
-  tag(inner, 'j_innen');
-
-  // Cooling in both side walls: Peltier module against the aluminium wall of the outer compartment, fins and a small fan.
-  // The aluminium walls between the compartments carry the cold to the middle one. Air comes in underneath and leaves
-  // through slots in the top, hidden under the shelf.
-  [-1, 1].forEach(sd => {
-    const cool = new THREE.Group(); device.add(cool); cool.userData.explodeOff = [sd * 9, 0, 0];
-    const xi = sd * (DW / 2 + 0.15), xb = sd * (DW / 2 + 0.3 + (side - 0.3) / 2);
-    add(new THREE.Mesh(new THREE.BoxGeometry(0.3, top - bot - 0.4, depthIn), anodMat), xi, 0, rear + depthIn / 2, cool);
-    const py = (sY + top) / 2;
-    add(new THREE.Mesh(new THREE.BoxGeometry(0.4, 4, 4), ceramicMat), xi + sd * 0.35, py, zp, cool);
-    add(new THREE.Mesh(new THREE.BoxGeometry(0.25, 9, 6), aluMat), xi + sd * 0.68, py, rear + 2.6, cool);
-    for (let k = 0; k < 9; k++) add(new THREE.Mesh(new THREE.BoxGeometry(1.25, 9, 0.1), aluMat), xi + sd * 1.43, py, rear - 0.3 + k * 0.72, cool);
-    const fan = new THREE.Group(); fan.position.set(xb, bot + 1.4, zp - 0.5); cool.add(fan);
-    add(new THREE.Mesh(new THREE.CylinderGeometry(1.0, 1.0, 0.6, 28, 1, true), darkMat), 0, 0, 0, fan);
-    for (let k = 0; k < 7; k++) { const bl = add(new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.05, 0.35), darkMat), 0, 0, 0, fan); bl.rotation.set(0.35, k / 7 * Math.PI * 2, 0); bl.translateX(0.45); }
-    ventMat.color.copy(bodyMat.color).multiplyScalar(0.45);
-    for (let k = 0; k < 3; k++) {
-      add(new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.02, 4.5), ventMat), xb - 0.6 + k * 0.6, -h / 2 - 0.005, 5, cool).castShadow = false;
-      add(new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.02, 4.5), ventMat), xb - 0.6 + k * 0.6, h / 2 + 0.005, 4, cool).castShadow = false;
-    }
-    tag(cool, 'j_kuehlung');
-  });
-  [0, 1].forEach(k => { // aluminium walls between the compartments, with a small temperature sensor
-    const x = xs[k] + cw / 2 + JUL.part / 2, pw = new THREE.Group(); device.add(pw);
-    add(new THREE.Mesh(new THREE.BoxGeometry(JUL.part, top - bot - 0.3, depthIn), anodMat), x, 0, rear + depthIn / 2, pw);
-    if (k === 0) add(new THREE.Mesh(new RoundedBoxGeometry(0.4, 0.6, 0.25, 2, 0.06), darkMat), x + 0.3, sY + 2, rear + 0.4, pw);
-    tag(pw, 'j_kuehlung');
-  });
-
-  // Shelf on top ("Abstellfläche"): a solid slab that floats 8 mm above the body on hidden spacers, 3 cm deeper than
-  // the device. The warm air of the cooling leaves through that gap. Logo on its front edge.
-  const shelf = new THREE.Group(); device.add(shelf); shelf.userData.explodeOff = [0, 10, 0];
-  const shY = h / 2 + SH.gap + SH.t / 2;
-  add(new THREE.Mesh(new RoundedBoxGeometry(SH.w, SH.t, SH.d, 3, 0.35), shelfMat(state.jShelf)), 0, shY, SH.d / 2 - 0.4, shelf);
-  [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) =>
-    add(new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.6, SH.gap, 16), darkMat), a * (w / 2 - 6), h / 2 + SH.gap / 2, 3 + (b + 1) * 1.5, shelf));
-  // Example of what stands on it: a cream jar and a small glass with cotton pads
-  add(new THREE.Mesh(new RoundedCylinder(2.4, 3.2, 0.5), new THREE.MeshStandardMaterial({ color:'#EFE8DF', roughness:0.8 })), -9, shY + SH.t / 2 + 1.6, 6.5, shelf).userData.own = true;
-  add(new THREE.Mesh(new RoundedCylinder(2.45, 0.6, 0.25), goldMat), -9, shY + SH.t / 2 + 3.45, 6.5, shelf);
-  const jar = add(new THREE.Mesh(new THREE.CylinderGeometry(2.6, 2.6, 7, 32, 1, true), shellMat), 8, shY + SH.t / 2 + 3.5, 6, shelf); jar.castShadow = false;
-  for (let k = 0; k < 9; k++) add(new THREE.Mesh(new THREE.CylinderGeometry(2.3, 2.3, 0.55, 28), new THREE.MeshStandardMaterial({ color:'#FBF9F6', roughness:1 })), 8, shY + SH.t / 2 + 0.5 + k * 0.62, 6, shelf).userData.own = true;
-  tag(shelf, 'j_ablage');
-  const logo = add(new THREE.Mesh(new THREE.PlaneGeometry(4.8, 4.8 * 350 / 1200), logoMat), 0, shY, SH.d - 0.39, shelf);
-  logo.castShadow = false; tag(logo, 'j_logo');
-
-  // Doors: one per compartment, mirror front, finger grip with a metal lip at the top, two hinges at the bottom.
-  // Opened, they tilt forward by about 57 degrees and are held by a damped stay.
-  const dw = cw + JUL.part - 0.25, dh = top - bot - 0.2;
-  const hinges = new THREE.Group(); device.add(hinges);
-  xs.forEach((x, i) => {
-    const pv = new THREE.Group(); pv.position.set(x, bot + 0.1, Dj - 0.4); device.add(pv);
-    add(new THREE.Mesh(new RoundedBoxGeometry(dw, dh, 0.7, 3, 0.12), frontMat), 0, dh / 2, 0.05, pv);
-    const mir = add(new THREE.Mesh(new THREE.PlaneGeometry(dw - 0.7, dh - 2.3), mirrorMat), 0, 0.45 + (dh - 2.3) / 2, 0.405, pv);
-    mir.castShadow = false; mir.userData.mirror = true;
-    tag(pv, 'j_tuer');
-    const grip = new THREE.Group(); pv.add(grip);
-    add(new THREE.Mesh(new RoundedBoxGeometry(3.0, 0.7, 0.5, 2, 0.15), gapMat), 0, dh - 0.8, 0.16, grip);
-    add(new THREE.Mesh(new THREE.BoxGeometry(3.0, 0.1, 0.12), goldMat), 0, dh - 1.25, 0.42, grip);
-    tag(grip, 'j_griff');
-    [-1, 1].forEach(s => add(new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 1.4, 16), steelMat), x + s * (dw / 2 - 1.2), bot + 0.1, Dj - 0.4, hinges).rotation.z = Math.PI / 2);
-    jDoors.push({ pv, own:0, ownT:0 });
-  });
-  tag(hinges, 'j_tuer');
-
-  // Pump room under the inner shelf: a hose pump per compartment (rollers squeeze a silicone hose, the product only
-  // touches pouch and hose), motor behind the back wall; the hose goes on down to the nozzle.
-  const harness = new THREE.Group(); device.add(harness);
-  const wire = (pts, mat = dataWireMat) => add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(v => new THREE.Vector3(...v)), false, 'centripetal'), 50, 0.07, 6), mat), 0, 0, 0, harness);
-  const brdY = top - 2.4;
-  xs.forEach((x, i) => {
-    const [name, color, visc, , , doseCfg] = PRODUCTS[3][i];
-    state.doses[name] ??= doseCfg[0];
-    const cap = new THREE.Group(); cap.position.set(x, 0, 0); device.add(cap);
-    const pp = new THREE.Group(); pp.position.set(0, pouchY, zp); cap.add(pp);
-    const { g, body:pouch } = pouchMesh(color, name); pp.add(g);
-    tag(cap, 'j_beutel');
-
-    const clips = new THREE.Group(); device.add(clips);
-    [-1, 1].forEach(s => {
-      const arc = add(new THREE.Mesh(new THREE.TorusGeometry(3.55, 0.15, 8, 28, 1.25), sealMat), x, pouchY - 0.4, zp, clips);
-      arc.rotation.z = s > 0 ? -0.625 : Math.PI - 0.625;
-      add(new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.9, 1.2), anodMat), x + s * (cw / 2 - 0.1), pouchY - 0.4, zp, clips);
-    });
-    tag(clips, 'j_halter');
-
-    const pump = new THREE.Group(); device.add(pump);
-    const py = sY - 3.0;
-    add(new THREE.Mesh(new RoundedCylinder(1.45, 1.1, 0.2), darkMat), x, py, 5.6, pump).rotation.x = Math.PI / 2;
-    add(new THREE.Mesh(new THREE.CylinderGeometry(1.2, 1.2, 0.05, 32), smokeMat), x, py, 6.2, pump).rotation.x = Math.PI / 2;
-    [0, 2.1, 4.2].forEach(a => add(new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.7, 16), steelMat), x + Math.cos(a) * 0.7, py + Math.sin(a) * 0.7, 5.9, pump).rotation.x = Math.PI / 2);
-    add(new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.85, 2.6, 24), aluMat), x, py, 3.8, pump).rotation.x = Math.PI / 2;
-    add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([
-      new THREE.Vector3(x, sY + 0.1, zp), new THREE.Vector3(x - 0.6, sY - 0.9, 6.0), new THREE.Vector3(x - 1.55, py, 6.0),
-      new THREE.Vector3(x - 0.9, py - 1.3, 6.0), new THREE.Vector3(x + 0.5, py - 1.55, 6.1), new THREE.Vector3(x + 0.7, py - 2.4, 6.3),
-      new THREE.Vector3(x, bot + 0.4, zN), new THREE.Vector3(x, -h / 2 - 0.1, zN)], false, 'centripetal'), 70, 0.22, 10), hoseMat), 0, 0, 0, pump);
-    tag(pump, 'j_pumpe');
-
-    const nozzle = new THREE.Group(); device.add(nozzle);
-    add(new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.26, 1.2, 32), goldMat), x, -h / 2 - 0.6, zN, nozzle);
-    const hole = add(new THREE.Mesh(new THREE.CircleGeometry(0.14, 16), gapMat), x, -h / 2 - 1.21, zN, nozzle); hole.rotation.x = Math.PI / 2; hole.castShadow = false;
-    const segMat = accentMat.clone(); segMat.color.set('#ECE7E1');
-    const seg = add(new THREE.Mesh(new THREE.RingGeometry(0.75, 1.1, 40), segMat), x, -h / 2 - 0.012, zN, nozzle);
-    seg.rotation.x = Math.PI / 2; seg.castShadow = false; seg.userData.own = true;
-    tag(nozzle, 'j_duese');
-    const sensor = add(new THREE.Mesh(new THREE.CircleGeometry(0.42, 24), sensorMat), x, -h / 2 - 0.02, zS, device);
-    sensor.rotation.x = Math.PI / 2; sensor.castShadow = false; tag(sensor, 'j_sensor');
-
-    // Wiring per compartment (blue = signals, red = power): motor, sensor with light ring, door sensor at the top
-    const bx = -3 + i * 3;
-    wire([[bx, brdY - 1.4, 1.6], [x + 0.9, sY + 2, 1.8], [x + 0.9, py, 2.2], [x, py, 2.45]], powerWireMat);
-    wire([[bx + 0.4, brdY - 1.4, 1.2], [x + 2.4, sY - 3.5, 1.0], [x + 2.4, bot + 0.5, 1.4], [x + 1.2, bot + 0.3, Dj - 2.2], [x + 0.1, bot + 0.25, zS - 0.1]]);
-    wire([[bx + 0.8, brdY + 1.3, 1.6], [x + 2.4, top - 0.2, 2.4], [x + 2.4, top - 0.35, Dj - 1.4]]);
-    add(new THREE.Mesh(new RoundedBoxGeometry(0.8, 0.4, 0.5, 2, 0.08), darkMat), x + 2.4, top - 0.4, Dj - 1.1, harness);
-
-    const slot = { name, visc, dots:[], liquid:pouch, liquidMat:new THREE.MeshPhysicalMaterial({ color, roughness:0.45, sheen:0.4, sheenColor:new THREE.Color('#ffffff'), emissive:color, emissiveIntensity:0.3 }),
-                   seg, cap, pp, ppBase:pp.position.clone(), pouch, piston:new THREE.Object3D(), rod:{ stages:[], out:1 }, r:2.8, cY:pouchY, cH:JUL.pouch.h,
-                   ml:100, doseCfg, x, innerH:JUL.pouch.h, base:0, bottom:-h / 2, tip:-h / 2 - 1.2, capZ:zN, sensorZ:zS, fill:[0.78, 0.5, 0.9][i], glow:0 };
-    setFill(slot, slot.fill);
-    slots.push(slot);
-  });
-  hinges.children.forEach(m => m.userData.part = 'j_tuer');
-
-  // Control board in the service channel behind the compartments, at the top
-  const board = new THREE.Group(); device.add(board);
-  add(new THREE.Mesh(new THREE.BoxGeometry(11, 3, 0.2), boardMat), 0, brdY, 1.4, board);
-  [-3.5, -1, 1.5, 4].forEach(x => add(new THREE.Mesh(new THREE.BoxGeometry(1.2, 1.2, 0.4), darkMat), x, brdY, 1.7, board));
-  add(new THREE.Mesh(new RoundedBoxGeometry(1.3, 0.6, 0.8, 2, 0.15), socketMat), 5, brdY - 1.1, 1.6, board);
-  tag(board, 'j_technik');
-  // Cooling and power wires: board out to both Peltier modules and fans; 12 V in from the cable gland at the bottom right
-  [-1, 1].forEach(sd => {
-    const xb = sd * (DW / 2 + 1.5);
-    wire([[sd * 5.5, brdY, 1.6], [xb, brdY, 1.8], [xb, (sY + top) / 2 + 2.2, 2.1], [sd * (DW / 2 + 0.6), (sY + top) / 2 + 2, zp - 1.6]], powerWireMat);
-    wire([[xb, brdY - 0.4, 1.9], [xb, bot + 2.6, 1.9], [xb, bot + 1.4, zp - 1.6]], powerWireMat);
-  });
-  const gx = w / 2 - wall - 1.3;
-  wire([[gx, -h / 2 + 0.3, 1.8], [gx, -h / 2 + 1.5, 1.6], [gx, brdY - 1.1, 1.3], [5.6, brdY - 1.1, 1.6]], powerWireMat);
-  tag(harness, 'j_kabel');
-
-  // Wall rail: an aluminium strip is screwed to the wall, the device hooks onto it (with the shelf, screws are a must)
-  const mount = new THREE.Group(); device.add(mount);
-  add(new THREE.Mesh(new RoundedBoxGeometry(22, 2.4, 0.45, 2, 0.1), aluMat), 0, h / 2 - 4, -0.3, mount);
-  [-8, 8].forEach(x => add(new THREE.Mesh(new THREE.CircleGeometry(0.35, 16), darkMat), x, h / 2 - 4, -0.07, mount));
-  [-1, 1].forEach(s => add(new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.6, 0.45, 16), padMat), s * 10, -h / 2 + 2.5, -0.3, mount).rotation.x = Math.PI / 2);
-  mount.userData.explodeOff = [0, 0, -14];
-  tag(mount, 'j_halterung');
-
-  // Power: a fixed 1.5 m cable leaves through a rubber gland at the bottom right (no reel in this model)
-  const L = state.socket, plugged = L >= 6;
-  const gy = -h / 2, sx = gx + 4, sy = gy - (plugged ? L : 18) - 4;
-  const cableMat = new THREE.MeshStandardMaterial({ color:'#E9E5DF', roughness:0.85 });
-  const outside = new THREE.Group(); device.add(outside);
-  add(new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 0.4, 16), darkMat), gx, gy, 1.8, device).userData.part = 'j_netz';
-  if (plugged) {
-    add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([
-      new THREE.Vector3(gx, gy, 1.8), new THREE.Vector3(gx, gy - 1.5, 1.6), new THREE.Vector3(gx + 1.5, gy - Math.max(3, L * 0.5), 1.8),
-      new THREE.Vector3(sx, sy + 2.4, 4.6), new THREE.Vector3(sx, sy + 1.6, 3.6)]), 64, 0.175, 8), cableMat), 0, 0, 0, outside);
-  } else {
-    add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([
-      new THREE.Vector3(gx, gy, 1.8), new THREE.Vector3(gx, gy - 6, 1.9), new THREE.Vector3(gx + 0.6, gy - 14, 2.2), new THREE.Vector3(gx + 0.4, gy - 19.5, 2.4)]), 48, 0.175, 8), cableMat), 0, 0, 0, outside);
-    const pl = makePlug(); pl.rotation.x = -Math.PI / 2; pl.position.set(gx + 0.4, gy - 22.2, 2.4); outside.add(pl);
-  }
-  const socket = new THREE.Group(); socket.position.set(sx, sy, 0); outside.add(socket);
-  add(new THREE.Mesh(new RoundedBoxGeometry(8, 8, 1.2, 3, 0.7), socketMat), 0, 0, 0, socket);
-  add(new THREE.Mesh(new THREE.CircleGeometry(2.45, 48), new THREE.MeshStandardMaterial({ color:'#DEDBD5', roughness:0.6 })), 0, 0, 0.61, socket).castShadow = false;
-  add(new THREE.Mesh(new THREE.TorusGeometry(2.5, 0.18, 10, 48), socketMat), 0, 0, 0.6, socket);
-  if (plugged) add(makePlug(), 0, 0, 0.6, socket);
-  else {
-    [-1, 1].forEach(px => add(new THREE.Mesh(new THREE.CircleGeometry(0.28, 16), gapMat), px * 0.95, 0, 0.63, socket).castShadow = false);
-    [-1, 1].forEach(py => add(new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.25, 0.3), steelMat), 0, py * 2.3, 0.7, socket));
-  }
-  tag(outside, 'j_strom');
-  // In "Nur Gerät" (no wall socket) a short piece of cable with the plug hangs down instead
-  const stub = new THREE.Group(); device.add(stub);
-  add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([
-    new THREE.Vector3(gx, gy, 1.8), new THREE.Vector3(gx, gy - 4, 1.9), new THREE.Vector3(gx + 0.3, gy - 8.5, 2.2)]), 32, 0.175, 8), cableMat), 0, 0, 0, stub);
-  const pl2 = makePlug(); pl2.rotation.x = -Math.PI / 2; pl2.position.set(gx + 0.3, gy - 11.2, 2.2); stub.add(pl2);
-  tag(stub, 'j_netz'); stub.traverse(o => { o.userData.studioOnly = true; });
-  document.getElementById('socketTxt').textContent = plugged ? `${L} cm` : 'aus';
-  document.getElementById('cableTxt').textContent = plugged
-    ? `Fest angeschlossenes Kabel (1,5 m), ca. ${L + 6} cm zu sehen, der Rest liegt hinter dem Waschtisch. Kein Aufroller in diesem Modell.`
-    : 'Nicht eingesteckt: Das Kabel hängt mit dem Stecker unter dem Gerät. Kein Aufroller in diesem Modell.';
-
-  sensorCone = new THREE.Mesh(new THREE.ConeGeometry(4, 12, 40, 1, true),
-    new THREE.MeshBasicMaterial({ color:'#FF4F7B', transparent:true, opacity:0, blending:THREE.AdditiveBlending, depthWrite:false, side:THREE.DoubleSide }));
-  sensorCone.position.set(xs[0], -h / 2 - 6, zS); sensorCone.visible = false; sensorCone.userData.own = true; device.add(sensorCone);
-
-  addSizeCompare(w, h, `Modell 2: ${w} × ${(h + SH.gap + SH.t).toFixed(1).replace('.', ',')} cm`);
-  buildAccessories(h);
-
-  device.children.forEach(c => {
-    c.userData.base = c.position.clone();
-    c.userData.off = new THREE.Vector3(...(c.userData.explodeOff || EXPLODE[c.userData.part] || [0, 0, 0]));
-    c.position.copy(c.userData.base).addScaledVector(c.userData.off, state.explode);
-  });
-
-  const hs = (key, parent, x, y, z, needsOpen = false) => {
-    const o = new THREE.Object3D(); o.position.set(x, y, z); parent.add(o); hotspots.push({ key, o, needsOpen });
-  };
-  hs('j_ablage', shelf, 12, shY + SH.t / 2, SH.d - 1.5);
-  hs('j_logo', shelf, 2.6, shY, SH.d - 0.3);
-  hs('j_gehaeuse', device, w / 2 - 0.3, 2, 5);
-  hs('j_tuer', jDoors[0].pv, -dw / 2 + 1.2, dh * 0.5, 0.5);
-  hs('j_griff', jDoors[2].pv, 1.8, dh - 0.8, 0.5);
-  hs('j_beutel', slots[1].pp, 0, 2, 1.4, true);
-  hs('j_halter', device, xs[2] + 3.2, pouchY - 0.4, zp + 0.3, true);
-  hs('j_innen', device, xs[1] + 1.8, sY + 0.2, Dj - 1.5, true);
-  hs('j_pumpe', device, xs[0], sY - 3, 6.3, true);
-  hs('j_duese', device, xs[1], -h / 2 - 1.2, zN);
-  hs('j_sensor', device, xs[2], -h / 2, zS);
-  hs('j_kuehlung', device, -(w / 2), 3, 5);
-  hs('j_technik', board, 0, brdY + 1.5, 1.5);
-  hs('j_kabel', harness, gx, 0, 1.6);
-  hs('j_halterung', mount, -9, h / 2 - 4, 0);
-  hs('j_strom', outside, sx, sy, 0.5);
-  buildHotspotDots();
-
-  document.getElementById('dims').textContent = `Modell 2 (Entwurf Julika): ca. ${w} × ${(h + SH.gap + SH.t).toFixed(1).replace('.', ',')} × ${Dj} cm mit Ablage, die Ablage ist ${SH.w} × ${SH.d} cm. Drei Fächer mit je einem Nachfüllbeutel (100 ml). Zum Vergleich: so breit wie ein A4-Blatt quer, aber gut 6 cm höher, und etwa doppelt so schwer wie Modell 1.`;
-  buildControls();
-  applyXray();
-}
-
-// Approximate weight (grams) of model 2
-function julikaWeight() {
-  const { w, h, d } = JUL;
-  const parts = [
-    ['Gehäuse (PC/ABS, 2,5 mm Wand)', Math.round((2 * w * h + 2 * w * d + 2 * h * d) * 0.25 * 1.15)],
-    ['3 Türen mit Glasspiegel (3 mm)', 3 * 175],
-    ['Ablage (Eiche massiv, 36 × 13 × 1,8 cm)', 590],
-    ['Alu-Zwischenwände und Kühlplatten', 520],
-    ['2 Peltier-Module, Kühlrippen, 2 Lüfter', 240],
-    ['3 Schlauchpumpen mit Motor', 3 * 60],
-    ['Wandschiene (Aluminium)', 150], ['Kabel 1,5 m mit Netzteilstecker', 180], ['Platine, Sensoren, LEDs, Scharniere', 130],
-  ];
-  const empty = parts.reduce((a, [, g]) => a + g, 0), caps = 3 * (100 + 8);
-  return { parts, empty, caps, full:((empty + caps) / 1000).toFixed(1).replace('.', ',') };
-}
-
 // Size comparison next to the device (button "Größenvergleich")
 function addSizeCompare(w, h, label) {
   const cmp = new THREE.Group(); device.add(cmp);
   const yb = -h / 2, cmpLabel = (txt, x, y) => {
     const m = add(new THREE.Mesh(new THREE.PlaneGeometry(9, 1.4), new THREE.MeshBasicMaterial({ transparent:true,
-      map:canvasTex(540, 84, c => { c.fillStyle = '#5E5650'; c.font = '400 40px Jost'; c.textAlign = 'center'; c.fillText(txt, 270, 56); }) })), x, y, 4, cmp);
+      map:canvasTex(540, 84, c => { c.fillStyle = '#5E5650'; c.font = '400 40px Arial, sans-serif'; c.textAlign = 'center'; c.fillText(txt, 270, 56); }) })), x, y, 4, cmp);
     m.userData.own = true; m.castShadow = false;
   };
   add(new THREE.Mesh(new RoundedBoxGeometry(7.15, 14.7, 0.8, 4, 0.9), new THREE.MeshStandardMaterial({ color:'#2A2928', roughness:0.6 })), w / 2 + 6, yb + 7.35, 4, cmp).userData.own = true;
@@ -2283,77 +1576,14 @@ function addSizeCompare(w, h, label) {
   add(new THREE.Mesh(new RoundedCylinder(3.25, 15, 0.6), bottleMat), w / 2 + 15, yb + 7.5, 4, cmp).userData.own = true;
   add(new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.3, 2.4, 24), new THREE.MeshStandardMaterial({ color:'#EDE9E3', roughness:0.7 })), w / 2 + 15, yb + 16.2, 4, cmp).userData.own = true;
   add(new THREE.Mesh(new RoundedBoxGeometry(1.4, 1, 3.4, 2, 0.3), new THREE.MeshStandardMaterial({ color:'#EDE9E3', roughness:0.7 })), w / 2 + 15, yb + 17.9, 5, cmp).userData.own = true;
-  cmpLabel('Smartphone 15 cm', w / 2 + 6, yb - 1.6);
-  cmpLabel('Seifenspender 300 ml', w / 2 + 15, yb - 3.3);
+  cmpLabel(tr('phone'), w / 2 + 6, yb - 1.6);
+  cmpLabel(tr('soap'), w / 2 + 15, yb - 3.3);
   cmpLabel(label, -w / 4, yb - 2);
   cmp.traverse(o => { o.userData.part = 'vergleich'; });
 }
 
-// What is in the box (button "Zubehör", only in "Nur Gerät"): laid out on the floor in front of the device
-function buildAccessories(h) {
-  const acc = new THREE.Group(); device.add(acc);
-  const fy = -26; // studio floor
-  const label = (txt, x, z) => {
-    const m = add(new THREE.Mesh(new THREE.PlaneGeometry(15, 2.25), new THREE.MeshBasicMaterial({ transparent:true,
-      map:canvasTex(600, 90, c => { c.fillStyle = '#5E5650'; c.font = '400 38px Jost'; c.textAlign = 'center'; c.fillText(txt, 300, 60); }) })), x, fy + 0.03, z, acc);
-    m.rotation.x = -Math.PI / 2; m.userData.own = true; m.castShadow = false;
-  };
-  PRODUCTS[3].forEach(([name, color], i) => {
-    const { g } = pouchMesh(color, name); g.rotation.x = -Math.PI / 2; g.position.set(-24 + i * 7.5, fy + 1.0, 14); acc.add(g);
-  });
-  label('3 Nachfüllbeutel zum Start', -16.5, 23);
-  add(new THREE.Mesh(new RoundedBoxGeometry(22, 0.45, 2.4, 2, 0.1), aluMat), 6, fy + 0.25, 10, acc);
-  for (let k = 0; k < 2; k++) {
-    add(new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 4.5, 12), steelMat), 0 + k * 3, fy + 0.25, 15, acc).rotation.x = Math.PI / 2;
-    add(new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.3, 4, 12), new THREE.MeshStandardMaterial({ color:'#C9C1B6', roughness:0.8 })), 7 + k * 3, fy + 0.35, 15, acc).rotation.x = Math.PI / 2;
-  }
-  label('Wandschiene, 2 Schrauben, 2 Dübel', 6, 19);
-  const plug = makePlug(); plug.position.set(27, fy + 2.15, 9); acc.add(plug);
-  const cableMat = new THREE.MeshStandardMaterial({ color:'#E9E5DF', roughness:0.85 });
-  for (let k = 0; k < 4; k++) add(new THREE.Mesh(new THREE.TorusGeometry(4 + k * 0.05, 0.175, 8, 48), cableMat), 27, fy + 0.2 + k * 0.36, 16, acc).rotation.x = Math.PI / 2;
-  label('Netzteil-Stecker 12 V (Kabel am Gerät)', 27, 22.5);
-  add(new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 9, 12), new THREE.MeshStandardMaterial({ color:'#D8CFC4', roughness:0.8 })), -20, fy + 0.3, 30, acc).rotation.z = Math.PI / 2;
-  add(new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 2, 16), new THREE.MeshStandardMaterial({ color:'#F4F0EA', roughness:1 })), -14.6, fy + 0.5, 30, acc).rotation.z = Math.PI / 2;
-  label('Düsenbürste', -18, 33);
-  add(new THREE.Mesh(new RoundedBoxGeometry(9, 0.5, 9, 3, 0.2), new THREE.MeshStandardMaterial({ color:'#B9B2A9', roughness:1 })), -4, fy + 0.25, 29, acc);
-  label('Mikrofasertuch für die Spiegel', -4, 35.5);
-  for (let k = 0; k < 3; k++) add(new THREE.Mesh(new THREE.TorusGeometry(0.6, 0.18, 8, 24), sealMat), 6 + k * 2, fy + 0.18, 29, acc).rotation.x = Math.PI / 2;
-  label('3 Ersatz-Düsenventile', 8, 32);
-  add(new THREE.Mesh(new THREE.BoxGeometry(14, 0.05, 10), new THREE.MeshStandardMaterial({ map:canvasTex(560, 400, c => {
-    c.fillStyle = '#FBFAF7'; c.fillRect(0, 0, 560, 400); c.strokeStyle = '#8A817A'; c.lineWidth = 3; c.setLineDash([12, 8]);
-    c.strokeRect(60, 50, 440, 300); c.setLineDash([]); c.fillStyle = '#8A817A';
-    [[150, 110], [410, 110]].forEach(([x, y]) => { c.beginPath(); c.arc(x, y, 12, 0, Math.PI * 2); c.fill(); });
-    c.font = '300 26px Jost'; c.textAlign = 'center'; c.fillText('Bohrschablone 1:1', 280, 230); c.fillText('Wasserwaage anlegen', 280, 270);
-  }), roughness:0.9 })), 25, fy + 0.03, 30, acc).userData.own = true;
-  label('Bohrschablone und Anleitung', 25, 37);
-  tag(acc, 'j_zubehoer');
-}
-
-// Pouch swap without a hand: door tilts open, the pouch is lifted off the coupling, comes out, comes back full, door closes
-function swapPouch(slot) {
-  if (state.jswap || state.explode > 0.01 || state.disp) return;
-  state.jswap = { slot, t:0, door:jDoors[slots.indexOf(slot)] };
-  state.jswap.door.ownT = 1;
-}
-const POUCH_KEYS = [[0, [0, 0, 0, 0]], [1.0, [0, 0, 0, 0]], [1.6, [0, 1.6, 0, 0]], [2.6, [0, 4.2, 8.5, 0.45]], [3.3, [16, 2, 26, 0.2]],
-                    [3.9, [16, 2, 26, 0.2]], [4.6, [0, 4.2, 8.5, 0.45]], [5.4, [0, 1.6, 0, 0]], [5.9, [0, 0, 0, 0]]];
-function updatePouchSwap(dt) {
-  const s = state.jswap, ease = x => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);
-  s.t += dt;
-  const t = s.t, sl = s.slot;
-  let i = 0; while (i < POUCH_KEYS.length - 2 && t > POUCH_KEYS[i + 1][0]) i++;
-  const [t0, a] = POUCH_KEYS[i], [t1, b] = POUCH_KEYS[i + 1], u = ease((t - t0) / (t1 - t0));
-  const o = a.map((v, k) => v + (b[k] - v) * u);
-  sl.pp.position.set(sl.ppBase.x + o[0], sl.ppBase.y + o[1], sl.ppBase.z + o[2]);
-  sl.pp.rotation.x = o[3];
-  if (t > 3.5 && !s.refilled) { s.refilled = true; setFill(sl, 0.95); }
-  if (t > 6.0) s.door.ownT = 0;
-  if (t > 7.0) { sl.pp.position.copy(sl.ppBase); sl.pp.rotation.x = 0; state.jswap = null; }
-  return true;
-}
-
 // See-through housing: shows how cables, cooling and pumps sit inside
-const XRAY_PARTS = ['gehaeuse', 'front', 'fenster', 'logo', 'licht', 'innen', 'j_gehaeuse', 'j_tuer', 'j_innen', 'j_ablage', 'j_logo'];
+const XRAY_PARTS = ['gehaeuse', 'front', 'fenster', 'logo', 'licht', 'innen'];
 const xrMats = new Set();
 function applyXray() {
   if (!state.xray) {
@@ -2370,47 +1600,6 @@ function applyXray() {
   });
 }
 
-Object.assign(INFO, {
-  j_gehaeuse: { t:'Gehäuse (Modell 2)', f:'Entwurf nach der Skizze von Julika: hoch statt breit, drei Fächer nebeneinander. 29 cm breit, 25 cm hoch, 10 cm tief, mit Ablage gut 27 cm hoch. Wie bei Modell 1 ist die Rückseite zurückgesetzt (Schattenfuge), das Gerät scheint vor der Wand zu schweben. Hinter den Fächern liegt ein 3 cm tiefer Kanal für Kabel und Platine.',
-                m:'Kunststoff (PC/ABS), matt, durchgefärbt. Zwischenwände aus Aluminium.' },
-  j_ablage:   { t:'Ablage oben', f:'Aus der Skizze („Abstellfläche“): eine Platte oben, 36 × 13 cm, sie steht vorne und an den Seiten über. Sie schwebt 8 mm über dem Gehäuse; durch diesen Spalt zieht die warme Luft der Kühlung nach hinten ab, man sieht keine Lüftungsschlitze. Im Modell stehen als Beispiel ein Tiegel und ein Glas mit Wattepads darauf. Höchstens 1 kg belasten, sonst zieht es das Gerät oben von der Wand.',
-                m:'Eiche massiv, geölt (matt). Andere Möglichkeiten: Travertin, Graphit oder wie das Gehäuse.' },
-  j_logo:     { t:'Logo', f:'Auf den Türen ist Spiegel, deshalb steht das Logo vorne auf der Kante der Ablage.', m:'Gelasert oder als Messing-Schriftzug eingelegt.' },
-  j_tuer:     { t:'Türen mit Spiegel', f:'Jedes Fach hat eine eigene Tür, wie in der Skizze. Sie ist unten angeschlagen und kippt beim Öffnen etwa 57° nach vorne; eine gedämpfte Stütze hält sie. Vorne ist ein Spiegel, so ersetzt das Gerät einen kleinen Spiegelschrank. Achtung: Ein Spiegel glänzt, das widerspricht der Teamregel „alles matt“, und man sieht Fingerabdrücke und Wasserflecken. Deshalb gibt es im Modell auch eine matte Tür zum Vergleich. Weil die Fächer gekühlt sind, kann der Spiegel nach dem Duschen eher beschlagen.',
-                m:'Glasspiegel 3 mm (oder leichter: Acrylspiegel, kratzt aber), auf einem Träger aus PC/ABS. Zwei Scharniere aus Edelstahl, Magnet oben.' },
-  j_griff:    { t:'Griffmulde', f:'Oben in jeder Tür eine Mulde für die Finger, wie in der Skizze („Griff zum Öffnen“). Man zieht oben, die Tür kippt nach vorne. Darunter eine schmale Leiste in der Metallfarbe.',
-                m:'In den Türträger eingeformt, Leiste aus Messing (Farbe wie „Metall“).' },
-  j_beutel:   { t:'Nachfüllbeutel (100 ml)', f:'Statt einer festen Kapsel ein weicher Beutel mit Ausguss, wie in der Skizze („Tüte zum Nachfüllen“). Er wird beim Leeren immer flacher, so kommt keine Luft hinein (wie bei Bag-in-Box-Wein). Wechseln: Tür auf, Beutel etwas anheben, bis der Ausguss aus der Kupplung kommt, neuen Beutel einstecken, bis es klickt. Vorteile: viel billiger als eine Kapsel (etwa 0,10 bis 0,40 € statt etwa 1,10 €) und weniger Plastik. Nachteil: Ein kleiner Rest bleibt im Beutel, und ohne Fenster sieht man den Füllstand nur in der App oder am Licht.',
-                m:'Mehrschichtfolie (PE/Alu), bedruckt, Ausguss aus PP. Im Modell hell in der Farbe des Produkts.' },
-  j_halter:   { t:'Halteklammern', f:'Die gebogenen Bügel aus der Skizze: Sie halten den Beutel seitlich, damit er gerade hängt und nicht umkippt, wenn er leer und weich wird.',
-                m:'Federstahl mit Silikonüberzug, an den Zwischenwänden befestigt.' },
-  j_innen:    { t:'Innenraum und Kupplung', f:'Der Strich in der Skizze: Ein Zwischenboden teilt jedes Fach. Oben hängt der Beutel, sein Ausguss steckt in einer Kupplung mit Dichtring. Ein Ventil darin öffnet nur, wenn ein Beutel steckt, so tropft beim Wechseln nichts. Unten ist der Pumpenraum hinter einer getönten Abdeckung.',
-                m:'Kunststoff (PP), matt, Dichtring aus Silikon, getönte Abdeckung aus PC.' },
-  j_pumpe:    { t:'Schlauchpumpe', f:'Pro Fach eine kleine Schlauchpumpe: Drei Rollen drücken einen Silikonschlauch zusammen und schieben das Produkt so Stück für Stück zur Düse. Das Produkt berührt nur Beutel und Schlauch, nie die Pumpe. Das geht auch mit zäher Creme und ist genau dosierbar. Solche Pumpen gibt es fertig für 12 V ab etwa 5 €. Der Schlauch nutzt sich ab und müsste etwa einmal im Jahr getauscht werden (oder er hängt gleich am Beutel und wird mit getauscht).',
-                m:'Pumpenkopf aus Kunststoff, Rollen aus Edelstahl, Getriebemotor 12 V, Schlauch aus Silikon.' },
-  j_duese:    { t:'Düse und Lichtring', f:'Unter jedem Fach eine Düse (in der Skizze die kleinen Tropfen). Um die Düse ein schmaler Lichtring: Er leuchtet, solange Produkt kommt, und zeigt nach einem Produkt den nächsten Schritt der Routine.',
-                m:'Messing, Ventil aus Silikon gegen Nachtropfen, Lichtring aus mattem Kunststoff mit LEDs.' },
-  j_sensor:   { t:'Sensoren', f:'Vor jeder Düse ein Infrarot-Sensor: Hand drunter, Portion kommt. Dazu oben in jedem Fach ein Türsensor: Ist die Tür offen, läuft die Pumpe nicht.',
-                m:'Infrarot-Näherungssensoren hinter schwarzem Glas, Reed-Kontakte mit Magnet in der Tür.' },
-  j_kuehlung: { t:'Kühlung in den Seitenwänden', f:'Wie in der Skizze („Kühler“) links und rechts: je ein Peltier-Element an der Aluminiumwand des äußeren Fachs, dahinter Kühlrippen und ein kleiner Lüfter. Die Zwischenwände sind auch aus Aluminium und leiten die Kälte ins mittlere Fach, das wird aber langsamer kühl. Die Luft kommt unten herein und geht oben unter der Ablage hinaus, man sieht keine Schlitze. Zwei Kühler brauchen mehr Strom als einer (etwa 10 bis 12 W).',
-                m:'Peltier-Module (Keramik), Aluminium-Kühlrippen, 2 Lüfter mit 20 mm, Temperaturfühler an der Zwischenwand.' },
-  j_technik:  { t:'Steuerung', f:'Die Platine sitzt oben im Kanal hinter den Fächern. Sie steuert die drei Pumpen, die beiden Kühler, die Lichtringe und liest die Sensoren. Bluetooth für die App (Füllstand, Menge, Nachbestellen).',
-                m:'Platine mit ESP32-C3, 3 Motortreibern, 2 Schaltern für die Kühlung.' },
-  j_kabel:    { t:'Kabelbaum', f:'Wie die Kabel liegen (Knopf „Durchsichtig“ zeigt sie): Rot ist Strom, Blau sind Signale. Der Strom kommt unten rechts durch eine Gummitülle herein und läuft im hinteren Kanal nach oben zur Platine. Von dort laufen Leitungen zu den Pumpenmotoren, an den Seiten nach unten zu Kühlern und Lüftern, unter dem Pumpenraum nach vorne zu Sensoren und Lichtringen und oben zu den Türsensoren. Alles liegt hinter der Rückwand der Fächer, man sieht beim Wechseln kein Kabel.',
-                m:'Litzen mit Silikonmantel, Steckverbinder auf der Platine, Kabelbinder.' },
-  j_halterung:{ t:'Wandschiene', f:'Eine Aluminiumschiene wird mit 2 Schrauben an die Wand geschraubt, das Gerät wird eingehängt. Unten halten zwei Gummipuffer Abstand. Kleben reicht hier nicht: Das Gerät wiegt voll etwa 3,6 kg, und auf der Ablage steht noch etwas.',
-                m:'Aluminium, Schrauben und Dübel, Gummipuffer.' },
-  j_strom:    { t:'Stromanschluss', f:'Ein fest angeschlossenes Kabel (1,5 m) mit Netzteil im Stecker (12 V, 3 A). Kein Aufroller, das spart Platz und Geld; das Kabel sieht man aber, wenn die Steckdose weiter weg ist.',
-                m:'Rundkabel in Gehäusefarbe, Stecker mit Netzteil, Gummitülle.' },
-  j_netz:     { t:'Kabel und Stecker', f:'Das Kabel kommt unten rechts aus dem Gerät, durch eine Gummitülle, damit kein Wasser hineinkommt. Im Stecker steckt das Netzteil (12 V).', m:'Rundkabel 1,5 m, Stecker mit Netzteil.' },
-  j_zubehoer: { t:'Zubehör im Karton', f:'Was mitgeliefert wird: 3 Nachfüllbeutel zum Start (Cleanser, Toner, Creme), Wandschiene mit 2 Schrauben und Dübeln, das Kabel mit Netzteil-Stecker (fest am Gerät), eine Düsenbürste, ein Mikrofasertuch für die Spiegel, 3 Ersatzventile für die Düsen, eine Bohrschablone und die Anleitung. Wird im Bereich „Nur Gerät“ vor dem Gerät gezeigt.',
-                m:'Karton aus Recyclingpapier, ohne Plastikfolie.' },
-});
-Object.assign(EXPLODE, { j_tuer:[0, 0, 16], j_beutel:[0, 6, 11], j_halter:[0, 0, 7], j_pumpe:[0, -6, 9], j_duese:[0, -12, 5], j_sensor:[0, -15, 8],
-  j_technik:[0, 8, -4], j_kabel:[0, 0, -9], j_innen:[0, 0, 3], j_logo:[0, 10, 0], j_netz:[10, -6, 2], j_strom:[10, -6, 2] });
-const PART_ORDER_J = ['j_gehaeuse', 'j_ablage', 'j_logo', 'j_tuer', 'j_griff', 'j_innen', 'j_beutel', 'j_halter', 'j_pumpe', 'j_duese', 'j_sensor',
-  'j_kuehlung', 'j_technik', 'j_kabel', 'j_halterung', 'j_strom', 'j_zubehoer'];
-
 // ---------- Info card and hotspots ----------
 const infoEl = document.getElementById('info');
 let selected = null, helper = null;
@@ -2419,11 +1608,9 @@ function showInfo(key, keepView) {
   const i = INFO[key];
   document.getElementById('infoTitle').textContent = i.t;
   if (key === 'gewicht') {
-    const wt = state.model === 'julika' ? julikaWeight() : deviceWeight(dims.w, dims.h, state.n);
-    document.getElementById('infoF').textContent = wt.parts.map(([n, g]) => `${n}: ca. ${g} g`).join('\n');
-    document.getElementById('infoM').textContent = state.model === 'julika'
-      ? `Leer ca. ${(wt.empty / 1000).toFixed(1).replace('.', ',')} kg, mit drei vollen Beuteln (je 100 ml, Beutel 8 g) ca. ${wt.full} kg. Dazu kommt, was auf der Ablage steht. Grobe Schätzung aus Größe und typischen Bauteilen.`
-      : `Leer ca. ${(wt.empty / 1000).toFixed(1).replace('.', ',')} kg, mit vollen Kapseln (${PRODUCTS[state.n].map(p => `${p[0]} ${p[3]} ml`).join(', ')}, je 25 g Kapsel) ca. ${wt.full} kg. Grobe Schätzung aus Größe und typischen Bauteilen.`;
+    const wt = deviceWeight(dims.w, dims.h, state.n);
+    document.getElementById('infoF').textContent = wt.parts.map(([n, g]) => `${n}: ${lang === 'de' ? 'ca.' : 'approx.'} ${g} g`).join('\n');
+    document.getElementById('infoM').textContent = tr('weightNote', fmtNum(wt.empty / 1000), wt.full, PRODUCTS[state.n].map(p => `${dn(p[0])} ${p[0] === 'Creme' ? 30 : p[3]} ml`).join(', '));
   } else {
     document.getElementById('infoF').textContent = i.f;
     document.getElementById('infoM').textContent = i.m;
@@ -2432,12 +1619,12 @@ function showInfo(key, keepView) {
   infoEl.classList.add('open');
   if (helper) { scene.remove(helper); helper.dispose(); helper = null; }
 }
-const OPEN_PARTS = ['kapsel', 'kolben', 'pumpe', 'kuehlung', 'technik', 'kabel', 'anschluss', 'innen', 'scharnier', 'j_beutel', 'j_halter', 'j_innen', 'j_pumpe'];
+const OPEN_PARTS = ['kapsel', 'kolben', 'pumpe', 'kuehlung', 'technik', 'kabel', 'anschluss', 'innen', 'scharnier'];
 // Parts of model 2 that sit inside the closed housing: focusing them switches the see-through view on
-const XRAY_FOCUS = ['j_kuehlung', 'j_technik', 'j_kabel'];
+const XRAY_FOCUS = [];
 function hideInfo() {
   selected = null; infoEl.classList.remove('open');
-  if (state.isolate) { state.isolate = null; applyVisibility(); document.getElementById('isoBtn').textContent = 'Nur dieses Teil'; }
+  if (state.isolate) { state.isolate = null; applyVisibility(); document.getElementById('isoBtn').textContent = tr('iso'); }
   focus.key = null; markFocus(); invalidate();
   if (helper) { scene.remove(helper); helper.dispose(); helper = null; }
 }
@@ -2460,7 +1647,7 @@ function updateDots() {
     h.o.getWorldPosition(tmpV);
     const facing = tmpV.clone().sub(camera.position).dot(camera.getWorldDirection(new THREE.Vector3())) > 0;
     tmpV.project(camera);
-    const show = state.hotspots && !(studio.visible && (h.key === 'strom' || h.key === 'j_strom')) && !far && facing && (!h.needsOpen || state.open > 0.6) && (!focus.key || focus.key === h.key);
+    const show = state.hotspots && !(studio.visible && (h.key === 'strom')) && !far && facing && (!h.needsOpen || state.open > 0.6) && (!focus.key || focus.key === h.key);
     h.el.style.display = show ? 'block' : 'none';
     if (show) h.el.style.transform = `translate(${(tmpV.x + 1) / 2 * innerWidth - 11}px, ${(1 - tmpV.y) / 2 * innerHeight - 11}px)`;
   });
@@ -2575,7 +1762,7 @@ function setView(v, keepPlace = false) {
   } else {
     enterOrbit(v);
     const portrait = innerWidth < innerHeight;
-    const acc = v === 'studio' && state.model === 'julika' && state.accessories;
+    const acc = false;
     const target = device.position.clone().add(new THREE.Vector3((v === 'studio' ? -6 : -9) * shift, acc ? -12 : -2, acc ? 12 : 4.5));
     const dir = v === 'studio' ? new THREE.Vector3(0.55, 0.2, 1) : new THREE.Vector3(0.3, 0.14, 1);
     controls.target.copy(target);
@@ -2595,7 +1782,7 @@ const fadeScene = new THREE.Scene(), fadeCam = new THREE.OrthographicCamera(-1, 
 fadeScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2),
   new THREE.MeshBasicMaterial({ color:'#F3F0EB', transparent:true, opacity:0.62, depthTest:false, depthWrite:false, toneMapped:false })));
 // Which side to look at each part from (default: from the front, a little right and above)
-const FOCUS_DIR = { j_sensor:[0.25, -0.9, 0.5], j_duese:[0.3, -0.75, 0.6], j_ablage:[0.3, 0.6, 1], j_kuehlung:[-1, 0.2, 0.5], j_halterung:[1, 0.1, 0.35], j_zubehoer:[0.2, 1.2, 1],
+const FOCUS_DIR = {
   sensor:[0.25, -0.9, 0.5], duese:[0.3, -0.75, 0.6], halterung:[1, 0.1, 0.35], strom:[0.4, -0.2, 1], gehaeuse:[0.6, 0.25, 1] };
 function markFocus() {
   device.traverse(o => { o.layers.disable(1); if (focus.key && o.userData.part === focus.key) o.layers.enable(1); });
@@ -2606,7 +1793,6 @@ function focusPart(key) {
   if (state.isolate) { state.isolate = key; applyVisibility(); }
   if (key === 'gewicht') { showInfo(key); return; }
   if (XRAY_FOCUS.includes(key) && !state.xray) setXray(true);
-  if (key === 'j_zubehoer' && !state.accessories) setAccessories(true);
   if (OPEN_PARTS.includes(key)) { state.openTarget = 1; setOpenButton(); }
   focus.key = key; markFocus(); showInfo(key);
   const box = new THREE.Box3();
@@ -2697,7 +1883,7 @@ function fillSelect(id, entries, value, onchange) {
   sel.value = value; sel.onchange = () => onchange(sel.value);
   return sel;
 }
-const roomSel = fillSelect('roomSel', Object.entries(ROOMS).map(([id, r]) => [id, r.name]), 'spa', v => buildRoom(v));
+const roomSel = fillSelect('roomSel', Object.entries(ROOMS).map(([id, r]) => [id, tx().rooms[id]]), 'spa', v => buildRoom(v));
 const logoSel = fillSelect('logoSel', LOGOS.map((l, i) => [i, `${i + 1}. ${l.name}`]), 0, v => { state.logo = Number(v); refreshLogo(); });
 const styleSel = fillSelect('styleSel', Object.entries(STYLES).map(([id, s]) => [id, s.name]), 'box', v => { state.style = v; buildDevice(); refreshLogo(); setView(state.view); });
 fillSelect('detailSel', [['none', 'Dezent: nur Lichtleiste'], ['seam', 'Zierfuge rundum'], ['frames', 'Fensterrahmen'], ['both', 'Zierfuge und Fensterrahmen']],
@@ -2723,7 +1909,7 @@ explodeBtn.onclick = () => {
 document.getElementById('weightBtn').onclick = () => focusPart('gewicht');
 document.getElementById('sizeBtn').onclick = e => { state.sizeRef = !state.sizeRef; e.target.classList.toggle('on', state.sizeRef); applyVisibility(); invalidate(); };
 const PART_ORDER = ['gehaeuse', 'front', 'scharnier', 'logo', 'fenster', 'licht', 'innen', 'kapsel', 'kolben', 'pumpe', 'duese', 'sensor', 'kuehlung', 'technik', 'kabel', 'anschluss', 'halterung', 'strom'];
-const partOrder = () => state.model === 'julika' ? PART_ORDER_J : PART_ORDER;
+const partOrder = () => PART_ORDER;
 function buildPartsRow() {
   const row = document.getElementById('partsRow'); row.innerHTML = '';
   partOrder().forEach(k => {
@@ -2740,7 +1926,7 @@ document.getElementById('prevPart').onclick = () => stepPart(-1);
 document.getElementById('nextPart').onclick = () => stepPart(1);
 document.getElementById('isoBtn').onclick = () => {
   state.isolate = state.isolate ? null : selected;
-  document.getElementById('isoBtn').textContent = state.isolate ? 'Ganzes Gerät' : 'Nur dieses Teil';
+  document.getElementById('isoBtn').textContent = state.isolate ? tr('isoAll') : tr('iso');
   applyVisibility(); if (selected) focusPart(selected);
 };
 // Zoom slider: closer/farther around the device, or a narrower/wider view while walking
@@ -2769,38 +1955,12 @@ document.querySelectorAll('[data-n]').forEach(b => b.onclick = () => {
 document.querySelectorAll('[data-view]').forEach(b => b.onclick = () => setView(b.dataset.view));
 const openBtn = document.getElementById('openBtn');
 function setOpenButton() {
-  const doors = state.model === 'julika';
-  openBtn.textContent = state.openTarget ? (doors ? 'Türen schließen' : 'Klappe schließen') : (doors ? 'Türen öffnen' : 'Klappe öffnen');
+  openBtn.textContent = state.openTarget ? tr('closeFlap') : tr('openFlap');
 }
-openBtn.onclick = () => { if (!state.swap && !state.jswap) { state.openTarget = state.openTarget ? 0 : 1; setOpenButton(); } };
-// Model switch: 1 = JAAN (Design D), 2 = Julika's sketch
-function setModel(m) {
-  if (state.swap || state.jswap || state.disp) return;
-  if (selected) hideInfo();
-  state.model = m; state.open = state.openTarget = 0; state.pressT = 0;
-  document.body.classList.toggle('jul', m === 'julika');
-  document.querySelectorAll('[data-model]').forEach(b => b.classList.toggle('on', b.dataset.model === m));
-  document.getElementById('subTxt').textContent = m === 'julika' ? 'Modell 2: Entwurf von Julika, 3D mit KI' : 'Wandspender, 3D-Entwurf';
-  document.getElementById('swapLbl').textContent = m === 'julika' ? 'Beutel tauschen' : 'Kapsel tauschen';
-  document.getElementById('infoOpen').textContent = m === 'julika' ? 'Türen öffnen, um es zu sehen' : 'Klappe öffnen, um es zu sehen';
-  if (m === 'jaan' && state.accessories) setAccessories(false);
-  setOpenButton(); buildPartsRow(); buildDevice(); refreshLogo(); setView(state.view);
-}
-document.querySelectorAll('[data-model]').forEach(b => b.onclick = () => setModel(b.dataset.model));
-const xrayBtn = document.getElementById('xrayBtn'), accBtn = document.getElementById('accBtn');
+openBtn.onclick = () => { if (!state.swap) { state.openTarget = state.openTarget ? 0 : 1; setOpenButton(); } };
+const xrayBtn = document.getElementById('xrayBtn');
 function setXray(on) { state.xray = on; xrayBtn.classList.toggle('on', on); applyXray(); invalidate(); }
 xrayBtn.onclick = () => setXray(!state.xray);
-function setAccessories(on) {
-  state.accessories = on; accBtn.classList.toggle('on', on);
-  if (on) setView('studio'); else if (state.view === 'studio') setView('studio');
-  applyVisibility(); invalidate();
-}
-accBtn.onclick = () => setAccessories(!state.accessories);
-['jMirOn', 'jMirOff'].forEach(id => document.getElementById(id).onclick = () => {
-  state.jMirror = id === 'jMirOn';
-  document.getElementById('jMirOn').classList.toggle('on', state.jMirror); document.getElementById('jMirOff').classList.toggle('on', !state.jMirror);
-  applyVisibility(); invalidate();
-});
 const dotsBtn = document.getElementById('dotsBtn');
 dotsBtn.onclick = () => { state.hotspots = !state.hotspots; dotsBtn.classList.toggle('on', state.hotspots); };
 
@@ -2808,7 +1968,7 @@ function swatches(rowId, colors, apply) {
   const row = document.getElementById(rowId);
   Object.entries(colors).forEach(([name, hex], i) => {
     const b = document.createElement('button');
-    b.className = 'sw' + (i === 0 ? ' on' : ''); b.title = name; b.style.background = hex;
+    b.className = 'sw' + (i === 0 ? ' on' : ''); b.title = cn(name); b.style.background = hex; swatchBtns.push([b, name]);
     b.onclick = () => { row.querySelectorAll('.sw').forEach(x => x.classList.toggle('on', x === b)); apply(hex, name); };
     row.appendChild(b);
   });
@@ -2822,7 +1982,6 @@ document.querySelector('#frontRow .sw').style.background = 'linear-gradient(135d
 swatches('stationRow', { 'Greige':'#DCD3C7', 'Weiß':'#F1EEE9', 'Sand':'#E2D3BF', 'Salbei':'#C8D2C2', 'Rosé':'#E3CBC4', 'Graphit':'#3A3836' }, hex => {
   stationMat.color.set(hex); pocketMat.color.set(hex).multiplyScalar(0.84);
 });
-swatches('shelfRow', SHELVES, (hex, name) => { state.jShelf = name; if (state.model === 'julika') { buildDevice(); refreshLogo(); } });
 swatches('capRow', { 'Warmgrau':'#E7E2DB', 'Weiß':'#F7F5F1', 'Sand':'#D9CBB6', 'Rosé':'#E3CBC4', 'Graphit':'#3A3836' }, hex => capMat.color.set(hex));
 swatches('metalRow', { 'Messing':'#C9A466', 'Roségold':'#C99A86', 'Edelstahl':'#B9BCBE', 'Schwarz matt':'#2E2C2B' }, (hex, name) => {
   goldMat.color.set(hex); goldMat.metalness = name === 'Schwarz matt' ? 0.3 : 0.8;
@@ -2840,37 +1999,8 @@ swatches('accentRow', ACCENTS, hex => {
 const panel = document.getElementById('panel');
 document.getElementById('panelHead').onclick = () => {
   panel.classList.toggle('min');
-  document.getElementById('toggleTxt').textContent = panel.classList.contains('min') ? 'ausklappen' : 'einklappen';
+  document.getElementById('toggleTxt').textContent = panel.classList.contains('min') ? tr('expand') : tr('collapse');
 };
-
-// Logo overview
-const logosEl = document.getElementById('logos');
-function openLogos() {
-  const grid = document.getElementById('logoGrid');
-  grid.innerHTML = '';
-  LOGOS.forEach((l, i) => {
-    const card = document.createElement('div'); card.className = 'card';
-    const light = drawLogo(document.createElement('canvas'), i, '#2B2B2B', '#C98A80'); light.className = 'light';
-    const dark = drawLogo(document.createElement('canvas'), i, '#F2EDE6', '#D8A7A1'); dark.className = 'dark';
-    const txt = document.createElement('div'); txt.className = 'txt';
-    txt.innerHTML = `<b>${i + 1}. ${l.name}</b><p>${l.text}</p>`;
-    const btn = document.createElement('button'); btn.textContent = 'Auf dem Gerät zeigen';
-    btn.onclick = () => { state.logo = i; logoSel.value = i; refreshLogo(); setView('near'); logosEl.classList.remove('open'); };
-    txt.appendChild(btn);
-    card.append(light, dark, txt); grid.appendChild(card);
-  });
-  logosEl.classList.add('open');
-}
-document.getElementById('openLogos').onclick = openLogos;
-document.getElementById('closeLogos').onclick = () => logosEl.classList.remove('open');
-// Technik und Kosten: wiring diagram, parts list with prices, capsule costs, functions
-const techEl = document.getElementById('tech');
-document.getElementById('techBtn').onclick = () => techEl.classList.add('open');
-document.getElementById('closeTech').onclick = () => techEl.classList.remove('open');
-techEl.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
-  techEl.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b));
-  techEl.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.id === b.dataset.t));
-});
 
 const params0 = new URLSearchParams(location.hash.slice(1));
 // Ambient occlusion (soft contact shadows in corners and under objects) via a post-processing pass
@@ -2895,6 +2025,27 @@ function resize() {
 }
 addEventListener('resize', () => { resize(); invalidate(); });
 
+// ---------- Apply language: static texts, select options, swatch titles and everything that is drawn with text ----------
+function applyLang() {
+  document.documentElement.lang = lang; document.title = tr('htmlTitle');
+  document.getElementById('c').setAttribute('aria-label', lang === 'de' ? 'Interaktives 3D-Modell des JAAN Wandspenders, mit der Maus drehbar' : 'Interactive 3D model of the JAAN wall dispenser, rotate with the mouse');
+  document.querySelectorAll('[data-i18n]').forEach(e => { e.textContent = tr(e.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-aria]').forEach(e => e.setAttribute('aria-label', tr(e.dataset.i18nAria)));
+  document.getElementById('subTxt').textContent = tr('sub');
+  document.getElementById('toggleTxt').textContent = panel.classList.contains('min') ? tr('expand') : tr('collapse');
+  document.querySelectorAll('.lang button').forEach(b => { b.classList.toggle('on', b.dataset.lang === lang); b.setAttribute('aria-pressed', b.dataset.lang === lang); });
+  [...roomSel.options].forEach(o => { o.textContent = tx().rooms[o.value]; });
+  swatchBtns.forEach(([b, name]) => { b.title = cn(name); });
+  document.getElementById('isoBtn').textContent = state.isolate ? tr('isoAll') : tr('iso');
+  setOpenButton(); buildPartsRow();
+  if (slots.length) { buildDevice(); refreshLogo(); }
+}
+document.querySelectorAll('.lang button').forEach(b => b.onclick = () => {
+  lang = b.dataset.lang;
+  const u = new URL(location.href); u.searchParams.set('lang', lang); history.replaceState(null, '', u);
+  applyLang();
+});
+
 // Start state can be set in the URL, e.g. #room=hotel&style=arch&logo=3&view=near&open&info=kapsel or #logos
 const params = new URLSearchParams(location.hash.slice(1));
 const pick = (key, obj, fallback) => (obj[params.get(key)] ? params.get(key) : fallback);
@@ -2902,13 +2053,12 @@ roomSel.value = pick('room', ROOMS, 'spa');
 state.style = styleSel.value = pick('style', STYLES, 'classic');
 state.win = winSel.value = pick('win', WINDOWS, 'breit');
 state.place = placeSel.value = pick('place', PLACES, 'right');
-state.logo = Math.min(LOGOS.length - 1, Number(params.get('logo')) || 0);
+state.logo = 0;
 logoSel.value = state.logo;
-if (params.get('model') === 'julika') { state.model = 'julika'; document.body.classList.add('jul'); document.querySelectorAll('[data-model]').forEach(b => b.classList.toggle('on', b.dataset.model === 'julika')); document.getElementById('subTxt').textContent = 'Modell 2: Entwurf von Julika, 3D mit KI'; document.getElementById('swapLbl').textContent = 'Beutel tauschen'; buildPartsRow(); }
-if (params.has('matt')) state.jMirror = false;
 if (params.has('xray')) state.xray = true;
-if (params.has('acc')) state.accessories = true;
 if (params.has('open')) { state.open = state.openTarget = 1; setOpenButton(); }
+if (innerWidth < 600) panel.classList.add('min');
+applyLang();
 buildRoom(roomSel.value);
 placeDevice();
 buildDevice();
@@ -2916,19 +2066,15 @@ refreshLogo();
 resize();
 setOpenButton();
 if (state.xray) xrayBtn.classList.add('on');
-if (state.accessories) accBtn.classList.add('on');
-setView(['near', 'studio'].includes(params.get('view')) ? params.get('view') : 'room');
+setView(['room', 'near', 'studio'].includes(params.get('view')) ? params.get('view') : 'near');
 if (params.has('cam')) { camera.position.fromArray(params.get('cam').split(',').map(Number)); lookAtPoint(new THREE.Vector3().fromArray((params.get('look') || '0,0,0').split(',').map(Number))); }
 if (params.has('info') && INFO[params.get('info')]) focusPart(params.get('info'));
-if (params.has('logos')) openLogos();
 // Test hooks: #swapAt=6.5 freezes the capsule swap at that moment (for still pictures), #dispAt=1.5 the dispensing
 if (params.has('swapAt') || params.has('dispAt')) {
   const wait = setInterval(() => {
     if (!swapHand || !dispHand) return;
     clearInterval(wait);
-    if (params.has('swapAt') && state.model === 'julika') {
-      swapPouch(slots[1]); state.jswap.t = Number(params.get('swapAt')); state.jswap.door.own = state.jswap.t < 6.4 ? 1 : 0; state.swapFreeze = true;
-    } else if (params.has('swapAt')) {
+    if (params.has('swapAt')) {
       const t = Number(params.get('swapAt'));
       swapCapsule(slots[Math.min(1, slots.length - 1)]);
       state.swap.t = t;
@@ -2940,7 +2086,6 @@ if (params.has('swapAt') || params.has('dispAt')) {
     invalidate();
   }, 200);
 }
-if (params.has('tech')) { techEl.classList.add('open'); const tb = techEl.querySelector(`[data-t="${params.get('tech')}"]`); tb?.click(); }
 
 const clock = new THREE.Clock();
 let blinkOn = false, lastMove = 0, hqDone = false;
@@ -2961,13 +2106,6 @@ renderer.setAnimationLoop(() => {
   }
   else { state.open = state.openTarget; if (!state.openTarget) state.pressT = 0; }
   if (pivot) pivot.rotation.x = -state.open * 2.95; // opens to about 170 degrees, so capsules come out easily
-  // Model 2: the doors tilt forward on their bottom hinges, all together with the button, or one for a pouch swap
-  jDoors.forEach(dr => {
-    if (Math.abs(dr.ownT - dr.own) > 0.002) { dr.own += (dr.ownT - dr.own) * Math.min(1, dt * 3); anim = true; } else dr.own = dr.ownT;
-    dr.pv.rotation.x = Math.max(state.open, dr.own) * JUL.doorOpen;
-  });
-  if (state.jswap && updatePouchSwap(state.swapFreeze ? 0 : dt)) anim = true;
-
   // Capsule swap with the hand
   if (state.swap && updateSwap(state.swapFreeze ? 0 : dt)) anim = true;
 
